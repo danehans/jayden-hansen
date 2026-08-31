@@ -41,7 +41,7 @@ class FreshmanPhotos(unittest.TestCase):
                         '--baseURL', 'https://sonof.daneyon.com/', '--panicOnWarning'],
                        check=True, capture_output=True, text=True)
         cls.html = {route: (cls.output / route / 'index.html').read_text()
-                    for route in ('', 'recruiting', 'seasons/2025', 'film', 'contact')}
+                    for route in ('', 'recruiting', 'seasons/2025', 'film', 'contact', 'reports')}
         cls.pages = {route: Page(html) for route, html in cls.html.items()}
 
     def test_homepage_leads_with_photo_eight_and_historical_caption(self):
@@ -118,10 +118,16 @@ class FreshmanPhotos(unittest.TestCase):
                 offset += 8 + size + size % 2
             self.assertEqual(offset, len(data))
 
-    def test_no_unfinished_private_portal_link_is_published(self):
-        for html in self.html.values():
-            self.assertNotIn('jayden-hansen-reports.danehans.workers.dev', html)
+    def test_private_portal_is_a_login_link_only(self):
+        login = 'https://jayden-hansen-reports.danehans.workers.dev/login'
+        for route, html in self.html.items():
+            self.assertIn(login, self.pages[route].links)
+            portal_links = [url for url in self.pages[route].links if 'workers.dev' in url]
+            self.assertTrue(all(url == login for url in portal_links))
             self.assertNotIn('CONFIDENTIAL_TESORO_REPORT', html)
+            self.assertNotIn('AUTH_PASSWORD_SHA256', html)
+            self.assertNotIn('SESSION_SECRET', html)
+        self.assertIn('A separate username and password are required', self.html['reports'])
 
     def test_recruiting_overview_has_approved_identity_and_aspirations(self):
         html = self.html['recruiting']

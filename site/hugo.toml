@@ -40,3 +40,7 @@ weight = 40
 name = 'Contact'
 pageRef = '/contact'
 weight = 50
+[[menus.main]]
+name = 'Private reports'
+url = 'https://jayden-hansen-reports.danehans.workers.dev/login'
+weight = 60

@@ -4,6 +4,10 @@ This is the PUBLIC site repository. Private reports belong in danehans/jayden-ha
 
 Use Hugo and GitHub Pages. Do not replace the stack or add another hosting service. Markdown is the content source of truth. Use only user-verified athlete information and public, approved media. Never infer a player's identity from a clip tag alone. Label evidence, inference, and recommendation separately. Preserve correction and review-scope notices.
 
+Owner-approved exception (August 30, 2026): link to the separate, authenticated
+Cloudflare private reports portal. This public repository still uses GitHub
+Pages only and must never contain portal credentials, code or private reports.
+
 Run `make build` before publishing. All non-draft pages need explicit public approval metadata. A successful automated check is not approval. Keep generated content out of Git. Do not enable buildDrafts for production. Never fetch private sources in a public GitHub Action.
 
 Git conventions:

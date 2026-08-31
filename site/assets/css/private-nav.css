@@ -1,0 +1,9 @@
+/* Keep the additional external portal link usable on narrow screens. */
+@media (max-width: 700px) {
+  .site-header nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 20px;
+    row-gap: 4px;
+  }
+}

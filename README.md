@@ -5,6 +5,12 @@ Public recruiting and development website. Built from Markdown with Hugo, publis
 - Intended domain: **https://sonof.daneyon.com/**
 - Public source: **danehans/jayden-hansen**
 - Private coaching workspace: **danehans/jayden-hansen-reports** (separate repository)
+- Private reports login: **https://jayden-hansen-reports.danehans.workers.dev/login**
+
+The navigation and public Reports page link to a separate password-protected
+Cloudflare Worker portal. Only the login link belongs here: portal code, reports,
+credentials and deployment remain in the private workspace. GitHub Pages has no
+access to that repository. No public-domain DNS change is required.
 
 ## Important: this repository is public
 
