@@ -44,6 +44,9 @@ jobs:
           DEPLOY_BASE: ${{ steps.pages.outputs.base_url }}
         run: |
           if [ -n "$DEPLOY_BASE" ]; then
+            if [[ "$DEPLOY_BASE" == http://* ]]; then
+              DEPLOY_BASE="https://${DEPLOY_BASE#http://}"
+            fi
             make build BASE_URL="${DEPLOY_BASE%/}/"
           else
             make build
