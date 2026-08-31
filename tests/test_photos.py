@@ -122,3 +122,35 @@ class FreshmanPhotos(unittest.TestCase):
         for html in self.html.values():
             self.assertNotIn('jayden-hansen-reports.danehans.workers.dev', html)
             self.assertNotIn('CONFIDENTIAL_TESORO_REPORT', html)
+
+    def test_recruiting_overview_has_approved_identity_and_aspirations(self):
+        html = self.html['recruiting']
+        for text in ('Class of 2029', 'Graduation class', 'Throwing hand',
+                     '<dd>Right</dd>', 'earn the opportunity', 'Division I level',
+                     'Dan Selway', 'Ryan Porter', 'QB Summit',
+                     'club basketball and baseball', 'not as an endorsement'):
+            self.assertIn(text, html)
+        self.assertIn('CLASS OF 2029', self.html[''])
+        for route in ('', 'recruiting'):
+            meta = self.pages[route].meta
+            self.assertIn('Class of 2029', meta['og:description'])
+            self.assertEqual(meta['og:description'], meta['twitter:description'])
+
+    def test_recruiting_page_links_to_existing_reels_without_duplicate_embeds(self):
+        self.assertIn('/film/#frosh-2025-highlights', self.pages['recruiting'].links)
+        self.assertIn('/film/#frosh-2025-highlights-extended-cut', self.pages['recruiting'].links)
+        self.assertNotIn('<iframe', self.html['recruiting'])
+        self.assertIn('/film/#2025-freshman-highlights', self.pages[''].links)
+        self.assertIn('/recruiting/', self.pages['film'].links)
+
+    def test_unconfirmed_metrics_and_account_contacts_are_not_published(self):
+        for html in self.html.values():
+            for withheld in ('175 lb', '3.4/4.0', '4.95', '165 lb',
+                             'recruit-match.ncsasports.org', 'mailto:', 'tel:'):
+                self.assertNotIn(withheld, html)
+        self.assertIn('weekly coaching reports', self.html['recruiting'])
+        self.assertIn('remain private', self.html['recruiting'])
+
+    def test_youth_seasons_use_profile_context_not_upload_dates(self):
+        self.assertIn('2024 season, as identified', self.html['film'])
+        self.assertIn('2023 season, as identified', self.html['film'])

@@ -1,9 +1,9 @@
 +++
 title = 'Jayden Hansen'
-description = 'Tesoro quarterback #17. Recruiting information, game film, and the work behind each week.'
+description = 'Jayden Hansen, Class of 2029. Tesoro quarterback #17. Explore his recruiting profile, football background, and season highlights.'
 [params]
 audience = 'public'
 approved = true
-reviewed_by = 'Owner-approved launch scope: name, school, position, and number'
+reviewed_by = 'danehans approved the privacy-safe NCSA recruiting overview on 2026-08-30'
 +++
-A home for the film, the preparation, and the progress. Follow Jayden Hansen's development at quarterback and the work of the Tesoro offense, one week at a time.
+A quarterback with a goal: earn the opportunity to compete and develop at the college level. Get to know Jayden, watch his season highlights, and follow his growth at Tesoro.

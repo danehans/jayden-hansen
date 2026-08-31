@@ -6,11 +6,13 @@ layout = 'film-room'
 eyebrow = 'Watch the work'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans requested public embeds from the supplied channel on 2026-08-30; titles and embed metadata verified against YouTube'
+reviewed_by = 'danehans approved channel embeds and the privacy-safe NCSA overview on 2026-08-30; YouTube titles retained, NCSA season context added'
 +++
 Highlights from [Jayden Hansen Football Highlights on YouTube](https://www.youtube.com/@daneyonhansen). Start with the 2025 freshman reel, or explore the earlier youth football archive below.
 
 Video titles are retained from the channel. The youth reels document earlier stages of development; they are not current Tesoro varsity game film. Each player includes a direct YouTube link if embedded playback is unavailable in your browser.
+
+For a first look, start with the main freshman reel; use the extended cut for more plays. These are edited highlights, not complete game evaluations. See the [recruiting profile](/recruiting/) for Jayden’s background and college football goal.
 
 ## 2025 freshman highlights
 
@@ -38,13 +40,13 @@ The extended highlight reel · 13:38
 
 ### 14U Pop Warner Highlights
 
-2:14
+2024 season, as identified in Jayden’s NCSA profile · 2:14
 
 {{< youtube id="1ll8VohsJt0" title="14U Pop Warner Highlights" >}}
 
 ### 13U Pop Warner Highlights
 
-2:13
+2023 season, as identified in Jayden’s NCSA profile · 2:13
 
 {{< youtube id="G1CWwR4m6bY" title="13U Pop Warner Highlights" >}}
 

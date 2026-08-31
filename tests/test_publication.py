@@ -43,6 +43,10 @@ class PublicationChecks(unittest.TestCase):
         self.page.write_text(self.page.read_text() + "\nhttps://app.hudl.com/watch/team/1\n")
         self.assertTrue(errors(self.root))
 
+    def test_signed_in_recruiting_url_fails(self):
+        self.page.write_text(self.page.read_text() + "\nhttps://recruit-match.ncsasports.org/clientrms/athlete_profiles/example\n")
+        self.assertTrue(errors(self.root))
+
     def test_symlink_fails(self):
         (self.root / "site/content/leak.md").symlink_to(self.page)
         self.assertTrue(any("symlink" in e for e in errors(self.root)))

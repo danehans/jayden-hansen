@@ -88,7 +88,21 @@ still require owner approval and appropriate publishing permission.
 
 `site/content/` holds Markdown, `site/layouts/` reusable Hugo templates, and `site/assets/css/main.css` the responsive theme. Page bundles keep each entry and its optimized images together. Each content page uses TOML front matter (`+++`) with title, description, and explicit public approval metadata.
 
-The launch publishes only owner-supplied identity facts. No fictional photograph, graduation year, measurements, statistics, contact, commitment, or recruiting claim is included. Add those only after confirmation. Profile pages have a print stylesheet for a simple recruiting handout.
+The owner approved a privacy-safe NCSA recruiting overview on August 30, 2026.
+It includes Class of 2029, right-handed throwing preference, an adapted personal
+statement, and concise training and multi-sport background. The Division I goal
+is Jayden's aspiration, not a scouting grade or commitment. Training participation
+does not imply endorsement. The profile's Markdown front matter is the source
+for graduation year and throwing hand; the homepage reuses that graduation year.
+
+Measurements, testing results, GPA, statistics, and direct recruiting contacts
+remain withheld pending current family confirmation. Do not copy private account
+pages, birthdates, addresses, family contacts, or coach contacts into this public
+repository. The source/build checks reject signed-in NCSA dashboard links. Add
+an NCSA button only after confirming the owner's public share URL and checking
+it while signed out; never embed the account dashboard. A family-approved
+recruiting email can then be added to the contact page. Profile pages retain a
+print stylesheet for a simple recruiting handout.
 
 ## Deployment and domain
 

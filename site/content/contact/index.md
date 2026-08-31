@@ -5,11 +5,15 @@ description = 'Recruiting contact information and publication standards for Jayd
 eyebrow = 'Contact & information'
 audience = 'public'
 approved = true
-reviewed_by = 'Owner-approved launch without unprovided contact details'
+reviewed_by = 'danehans approved the privacy-safe NCSA overview on 2026-08-30; direct contact details remain withheld'
 +++
 ## Recruiting inquiries
 
 Family-approved recruiting contact information will be added here. No personal email address or phone number has been published without confirmation.
+
+Jayden maintains an NCSA recruiting profile as a complementary recruiting resource. Its public sharing link is awaiting confirmation; this site does not link to the signed-in account dashboard.
+
+In the meantime, explore his [recruiting overview](/recruiting/) and [season highlights](/film/#2025-freshman-highlights). Coach references and their direct contact details are not published without permission.
 
 ## About this site
 

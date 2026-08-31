@@ -1,7 +1,7 @@
 {{ define "main" }}
 <section class="hero">
   <div class="container hero-grid">
-    <div class="hero-copy"><p class="eyebrow light"><span class="status-dot"></span> TESORO FOOTBALL · QUARTERBACK</p><h1>Jayden<br>Hansen<span class="red-dot">.</span></h1><div class="hero-intro">{{ .Content }}</div><div class="hero-actions"><a class="button button-red" href="{{ "recruiting/" | relURL }}">View recruiting profile <span aria-hidden="true">↗</span></a><a class="text-link light-link" href="{{ "film/" | relURL }}">Explore the film room <span aria-hidden="true">→</span></a></div></div>
+    <div class="hero-copy"><p class="eyebrow light"><span class="status-dot"></span> TESORO QB #17{{ with site.GetPage "/recruiting" }} · CLASS OF {{ .Params.graduation_year }}{{ end }}</p><h1>Jayden<br>Hansen<span class="red-dot">.</span></h1><div class="hero-intro">{{ .Content }}</div><div class="hero-actions"><a class="button button-red" href="{{ "film/#2025-freshman-highlights" | relURL }}">Watch highlights <span aria-hidden="true">↗</span></a><a class="text-link light-link" href="{{ "recruiting/" | relURL }}">View recruiting profile <span aria-hidden="true">→</span></a></div></div>
     <figure class="hero-photo">{{ partial "photo.html" (dict "number" 8 "alt" "Jayden Hansen carrying the football in Tesoro’s number 2 uniform during his 2025 freshman season" "priority" true "sizes" "(max-width: 700px) min(340px, calc(100vw - 40px)), 300px") }}<figcaption><span>2025 freshman season · #2</span>Current jersey: #17. The same story, a new chapter.</figcaption></figure>
   </div>
   <div class="hero-rail"><div class="container"><span>PREPARE WITH PURPOSE.</span><span>PLAY FOR THE TEAM.</span><span>KEEP GETTING BETTER.</span></div></div>

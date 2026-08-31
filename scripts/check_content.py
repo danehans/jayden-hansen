@@ -7,7 +7,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-UNSAFE = re.compile(r"CONFIDENTIAL_TESORO_REPORT|PRIVATE_REPORT_DO_NOT_PUBLISH|app\.hudl\.com/watch|file://|/Users/|/home/[^ /]+/|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}", re.I)
+UNSAFE = re.compile(r"CONFIDENTIAL_TESORO_REPORT|PRIVATE_REPORT_DO_NOT_PUBLISH|app\.hudl\.com/watch|recruit-match\.ncsasports\.org/clientrms|file://|/Users/|/home/[^ /]+/|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}", re.I)
 MEDIA = {".mp4", ".mov", ".webm", ".mkv", ".avi"}
 
 

@@ -1,13 +1,13 @@
 baseURL = 'https://sonof.daneyon.com/'
 locale = 'en-US'
-title = 'Jayden Hansen | Tesoro QB #17'
+title = 'Jayden Hansen | Tesoro QB #17 | Class of 2029'
 timeZone = 'America/Los_Angeles'
 enableRobotsTXT = true
 disableKinds = ['taxonomy', 'term']
 summaryLength = 25
 
 [params]
-description = 'Jayden Hansen, Tesoro quarterback #17. A home for recruiting information, game film, and approved development updates.'
+description = 'Jayden Hansen, Class of 2029. Tesoro quarterback #17. Recruiting overview, season highlights, and approved development updates.'
 
 [markup.goldmark.renderer]
 unsafe = false

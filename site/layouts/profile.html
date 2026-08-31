@@ -1,9 +1,9 @@
 {{ define "main" }}
-<header class="page-header container"><p class="eyebrow">RECRUITING PROFILE / TESORO</p><h1>Jayden Hansen<span class="red-dot">.</span></h1><p class="page-deck">Quarterback. Number 17.</p><a class="button button-navy" href="{{ "film/" | relURL }}">Visit the film room <span aria-hidden="true">↗</span></a></header>
+<header class="page-header container"><p class="eyebrow">RECRUITING PROFILE / TESORO</p><h1>Jayden Hansen<span class="red-dot">.</span></h1><p class="page-deck">Quarterback. Number 17. Class of {{ .Params.graduation_year }}.</p><a class="button button-navy" href="{{ "film/#2025-freshman-highlights" | relURL }}">Watch highlights <span aria-hidden="true">↗</span></a></header>
 <section class="container profile-layout">
   <aside class="profile-sidebar" aria-label="Jayden’s portrait and player information">
     <figure class="profile-photo">{{ partial "photo.html" (dict "number" 5 "alt" .Params.photo_alt "sizes" "(max-width: 700px) min(320px, calc(100vw - 40px)), 280px") }}<figcaption>2025 freshman season · #2<br><a href="{{ "seasons/2025/" | relURL }}">Explore the freshman archive →</a></figcaption></figure>
-    <dl class="profile-facts"><div><dt>School</dt><dd>Tesoro</dd></div><div><dt>Position</dt><dd>Quarterback</dd></div><div><dt>Current jersey</dt><dd>#17</dd></div></dl>
+    <dl class="profile-facts"><div><dt>School</dt><dd>Tesoro High School</dd></div><div><dt>Graduation class</dt><dd>{{ .Params.graduation_year }}</dd></div><div><dt>Position</dt><dd>Quarterback</dd></div><div><dt>Current jersey</dt><dd>#17</dd></div><div><dt>Throwing hand</dt><dd>{{ .Params.throwing_hand }}</dd></div></dl>
   </aside>
   <div class="prose">{{ .Content }}<p><a href="{{ "contact/" | relURL }}">Contact & publication information →</a></p></div>
 </section>
