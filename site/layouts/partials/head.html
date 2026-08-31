@@ -23,6 +23,6 @@
 {{ end }}
 <meta name="twitter:title" content="{{ .Title }}">
 <meta name="twitter:description" content="{{ .Description | default site.Params.description }}">
-{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+{{ $css := slice (resources.Get "css/main.css") (resources.Get "css/film.css") | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ range .AlternativeOutputFormats }}<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Title }}">{{ end }}

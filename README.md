@@ -42,6 +42,16 @@ Future-dated entries are not built before their date. There is no scheduled auto
 
 ## Film
 
+The film room embeds ten owner-requested football videos from
+[Jayden Hansen Football Highlights](https://www.youtube.com/@daneyonhansen).
+The curated list lives in `site/content/film/_index.md`, grouped into 2025
+freshman, Pop Warner, and 4 Vert collections. It does not automatically import
+future channel uploads. Video titles and embed metadata were checked against
+YouTube on August 30, 2026; youth footage is labeled separately from varsity film.
+The players load lazily, do not autoplay, and include direct YouTube links.
+
+To add a separate game-film entry:
+
 ```sh
 python3 scripts/new_content.py film --date 2026-09-05 --title "El Modena game reel" --season 2026 --opponent "El Modena"
 ```

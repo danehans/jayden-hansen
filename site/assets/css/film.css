@@ -1,0 +1,13 @@
+.film-room figure {
+  margin: 20px 0 42px;
+}
+.film-room .video-frame {
+  display: block;
+}
+.film-room .video-caption {
+  padding-top: 10px;
+}
+.film-room h2:not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding-top: 36px;
+}

@@ -1,12 +1,79 @@
 +++
 title = 'Film room'
-description = 'Season highlights, game reels, and public game film for Jayden Hansen.'
+description = 'Watch Jayden Hansen’s 2025 freshman highlights and earlier Pop Warner and 4 Vert football reels.'
+layout = 'film-room'
 [params]
 eyebrow = 'Watch the work'
-empty_title = 'The next entry starts with the film.'
-empty_text = 'No public reels have been added yet. Approved season highlights, game reels, and full-game links will appear here with dates and game context.'
 audience = 'public'
 approved = true
-reviewed_by = 'Owner-approved film-library launch scope'
+reviewed_by = 'danehans requested public embeds from the supplied channel on 2026-08-30; titles and embed metadata verified against YouTube'
 +++
-Film, with context. A place for approved highlights and game footage—not private scouting links or invented performance claims.
+Highlights from [Jayden Hansen Football Highlights on YouTube](https://www.youtube.com/@daneyonhansen). Start with the 2025 freshman reel, or explore the earlier youth football archive below.
+
+Video titles are retained from the channel. The youth reels document earlier stages of development; they are not current Tesoro varsity game film. Each player includes a direct YouTube link if embedded playback is unavailable in your browser.
+
+## 2025 freshman highlights
+
+### Frosh 2025 Highlights
+
+The main highlight reel · 4:59
+
+{{< youtube id="AmFFH634R0Y" title="Frosh 2025 Highlights" >}}
+
+### Frosh 2025 Highlights (Trailer)
+
+A short introduction · 1:12
+
+{{< youtube id="MrZAqJYsIb0" title="Frosh 2025 Highlights (Trailer)" >}}
+
+### Frosh 2025 Highlights (Extended Cut)
+
+The extended highlight reel · 13:38
+
+{{< youtube id="RQ2u8m8uJD4" title="Frosh 2025 Highlights (Extended Cut)" >}}
+
+## Pop Warner archive
+
+### 14U Pop Warner Highlights
+
+2:14
+
+{{< youtube id="1ll8VohsJt0" title="14U Pop Warner Highlights" >}}
+
+### 13U Pop Warner Highlights
+
+2:13
+
+{{< youtube id="G1CWwR4m6bY" title="13U Pop Warner Highlights" >}}
+
+### 12U Pop Warner Football Highlights
+
+6:12
+
+{{< youtube id="mALJq2VQd-w" title="12U Pop Warner Football Highlights" >}}
+
+### Jr Pee Wee Pop Warner Highlights
+
+3:58
+
+{{< youtube id="K9Zqi-u4o84" title="Jr Pee Wee Pop Warner Highlights" >}}
+
+## 4 Vert archive
+
+### 7th grade 4 Vert Football Highlights
+
+4:22
+
+{{< youtube id="-N4-k4QG1uw" title="7th grade 4 Vert Football Highlights" >}}
+
+### 6th Grade 4 Vert Highlights
+
+5:14
+
+{{< youtube id="-khi12hyZlo" title="6th Grade 4 Vert Highlights" >}}
+
+### 5th Grade 4-Vert Highlights
+
+4:45
+
+{{< youtube id="cxPkzyUgZhU" title="5th Grade 4-Vert Highlights" >}}
