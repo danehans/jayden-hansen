@@ -98,11 +98,13 @@ for graduation year and throwing hand; the homepage reuses that graduation year.
 Measurements, testing results, GPA, statistics, and direct recruiting contacts
 remain withheld pending current family confirmation. Do not copy private account
 pages, birthdates, addresses, family contacts, or coach contacts into this public
-repository. The source/build checks reject signed-in NCSA dashboard links. Add
-an NCSA button only after confirming the owner's public share URL and checking
-it while signed out; never embed the account dashboard. A family-approved
-recruiting email can then be added to the contact page. Profile pages retain a
-print stylesheet for a simple recruiting handout.
+repository. On August 30, 2026, the owner confirmed that the exact NCSA athlete
+URL stored in the recruiting page's `params.ncsa_url` displays Jayden's profile
+in a private window without signing in. The profile button and contact page link
+to it; neither embeds NCSA nor imports account details. The source/build checks
+allow that reviewed URL only, continuing to reject other clientrms routes and
+URL suffixes. A family-approved recruiting email can later be added to the
+contact page. Profile pages retain a print stylesheet for a recruiting handout.
 
 ## Deployment and domain
 

@@ -41,7 +41,7 @@ class FreshmanPhotos(unittest.TestCase):
                         '--baseURL', 'https://sonof.daneyon.com/', '--panicOnWarning'],
                        check=True, capture_output=True, text=True)
         cls.html = {route: (cls.output / route / 'index.html').read_text()
-                    for route in ('', 'recruiting', 'seasons/2025', 'film')}
+                    for route in ('', 'recruiting', 'seasons/2025', 'film', 'contact')}
         cls.pages = {route: Page(html) for route, html in cls.html.items()}
 
     def test_homepage_leads_with_photo_eight_and_historical_caption(self):
@@ -146,7 +146,7 @@ class FreshmanPhotos(unittest.TestCase):
     def test_unconfirmed_metrics_and_account_contacts_are_not_published(self):
         for html in self.html.values():
             for withheld in ('175 lb', '3.4/4.0', '4.95', '165 lb',
-                             'recruit-match.ncsasports.org', 'mailto:', 'tel:'):
+                             'mailto:', 'tel:'):
                 self.assertNotIn(withheld, html)
         self.assertIn('weekly coaching reports', self.html['recruiting'])
         self.assertIn('remain private', self.html['recruiting'])
@@ -154,3 +154,11 @@ class FreshmanPhotos(unittest.TestCase):
     def test_youth_seasons_use_profile_context_not_upload_dates(self):
         self.assertIn('2024 season, as identified', self.html['film'])
         self.assertIn('2023 season, as identified', self.html['film'])
+
+    def test_confirmed_ncsa_profile_is_linked_not_embedded(self):
+        url = 'https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133'
+        for route in ('recruiting', 'contact'):
+            self.assertIn(url, self.pages[route].links)
+            self.assertNotIn('<iframe', self.html[route])
+            self.assertNotIn('sharing link is awaiting confirmation', self.html[route])
+        self.assertIn('View NCSA Profile', self.html['recruiting'])

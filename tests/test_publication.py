@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from check_content import ROOT, errors, read_markdown
+from check_content import ROOT, UNSAFE, errors, read_markdown
 from check_site import check
 
 
@@ -46,6 +46,14 @@ class PublicationChecks(unittest.TestCase):
     def test_signed_in_recruiting_url_fails(self):
         self.page.write_text(self.page.read_text() + "\nhttps://recruit-match.ncsasports.org/clientrms/athlete_profiles/example\n")
         self.assertTrue(errors(self.root))
+
+    def test_only_confirmed_ncsa_profile_url_is_allowed(self):
+        url = 'https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133'
+        for ending in ('', '\n', "'", '"', ')', '<'):
+            self.assertIsNone(UNSAFE.search(url + ending))
+        for ending in ('0', '/edit', '?token=example', '#account'):
+            self.assertIsNotNone(UNSAFE.search(url + ending))
+        self.assertIsNotNone(UNSAFE.search(url.replace('16160133', '16160134')))
 
     def test_symlink_fails(self):
         (self.root / "site/content/leak.md").symlink_to(self.page)

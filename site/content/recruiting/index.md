@@ -6,7 +6,8 @@ layout = 'profile'
 eyebrow = 'Recruiting profile'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the privacy-safe NCSA recruiting overview on 2026-08-30'
+reviewed_by = 'danehans approved the NCSA overview and confirmed the profile URL works signed out in a private window on 2026-08-30'
+ncsa_url = 'https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133'
 graduation_year = 2029
 throwing_hand = 'Right'
 photo = 5
@@ -36,7 +37,9 @@ Jayden wore **#2 during his 2025 freshman season**. Today, he wears **#17**. The
 
 ## Recruiting connections
 
-Jayden also maintains an NCSA recruiting profile. A public NCSA link and a family-approved recruiting contact will be added once confirmed. His signed-in account page and private contact information are not published here.
+Use the **View NCSA Profile** button above to explore Jayden’s public recruiting profile on NCSA. It complements the introduction and film collected here; NCSA controls the information and contact options available on its site.
+
+A family-approved direct recruiting contact will be added here once confirmed. Private contact information is not copied from NCSA to this website.
 
 Current measurements, testing results, GPA, and statistics are held for family confirmation before publication. This page does not present recruiting projections as established facts.
 
