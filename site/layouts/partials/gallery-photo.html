@@ -1,0 +1,6 @@
+{{ $source := resources.Get (printf "photos/2025/freshman-%02d.webp" (int .number)) }}
+{{ $full := $source.Resize (printf "%dx webp q85" $source.Width) }}
+<figure class="gallery-photo" id="photo-{{ .number }}">
+  <a href="{{ $full.RelPermalink }}" aria-label="View larger: {{ .title }} — 2025 freshman season">{{ partial "photo.html" (dict "number" .number "alt" (printf "%s — 2025 freshman season" .alt) "sizes" "(max-width: 500px) calc(100vw - 40px), (max-width: 1000px) calc((100vw - 76px) / 2), 380px") }}</a>
+  <figcaption><span>{{ .title }}</span>2025 freshman season · #2</figcaption>
+</figure>

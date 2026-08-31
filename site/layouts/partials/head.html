@@ -19,10 +19,22 @@
 <meta name="twitter:image:alt" content="Jayden Hansen — Tesoro quarterback #17">
 <meta name="twitter:card" content="summary_large_image">
 {{ else }}
+{{ with .Params.photo }}
+{{ $photo := resources.Get (printf "photos/2025/freshman-%02d.webp" (int .)) }}
+{{ $preview := $photo.Resize "600x webp q85" }}
+<meta property="og:image" content="{{ $preview.Permalink }}">
+<meta property="og:image:alt" content="{{ $.Params.photo_alt }}">
+<meta property="og:image:width" content="{{ $preview.Width }}">
+<meta property="og:image:height" content="{{ $preview.Height }}">
+<meta name="twitter:image" content="{{ $preview.Permalink }}">
+<meta name="twitter:image:alt" content="{{ $.Params.photo_alt }}">
+<meta name="twitter:card" content="summary_large_image">
+{{ else }}
 <meta name="twitter:card" content="summary">
+{{ end }}
 {{ end }}
 <meta name="twitter:title" content="{{ .Title }}">
 <meta name="twitter:description" content="{{ .Description | default site.Params.description }}">
-{{ $css := slice (resources.Get "css/main.css") (resources.Get "css/film.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+{{ $css := slice (resources.Get "css/main.css") (resources.Get "css/film.css") (resources.Get "css/photos.css") | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ range .AlternativeOutputFormats }}<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Title }}">{{ end }}

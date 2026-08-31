@@ -66,6 +66,26 @@ Replace the example ID with the real video ID. The embed uses YouTube's privacy-
 
 ## Content and design
 
+### Freshman photographs
+
+The owner supplied ten photographs and approved their use on August 30, 2026.
+They show Jayden's **2025 freshman season, wearing #2**, not current #17 game
+action. Photo 8 leads the homepage, Photo 5 illustrates the profile, and
+`site/content/seasons/2025/index.md` curates six lead photos plus four additional
+images. The archive and freshman highlight collection link to each other.
+
+Images in `site/assets/photos/2025/` are lossless WebP imports with orientation
+normalized and embedded metadata removed. The supplied JPEGs are not committed.
+Hugo produces appropriately sized compressed WebP display copies without
+upscaling. Original compositions and jersey numbers are retained. Captions do
+not invent game dates, opponents, results, or mechanics assessments.
+
+`scripts/import_photos.cjs` is an optional one-time import helper requiring
+Sharp (or an existing installation via `PHOTO_SHARP_MODULE`). It is not a build
+dependency. Photographer attribution can be added when supplied; "supplied by
+family" describes provenance, not authorship or a reuse license. New photographs
+still require owner approval and appropriate publishing permission.
+
 `site/content/` holds Markdown, `site/layouts/` reusable Hugo templates, and `site/assets/css/main.css` the responsive theme. Page bundles keep each entry and its optimized images together. Each content page uses TOML front matter (`+++`) with title, description, and explicit public approval metadata.
 
 The launch publishes only owner-supplied identity facts. No fictional photograph, graduation year, measurements, statistics, contact, commitment, or recruiting claim is included. Add those only after confirmation. Profile pages have a print stylesheet for a simple recruiting handout.

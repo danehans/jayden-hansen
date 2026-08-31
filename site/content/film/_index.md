@@ -14,6 +14,8 @@ Video titles are retained from the channel. The youth reels document earlier sta
 
 ## 2025 freshman highlights
 
+Jayden wore **#2 during his 2025 freshman season**; his current jersey is **#17**. Explore the [2025 photo gallery](/seasons/2025/) alongside these reels.
+
 ### Frosh 2025 Highlights
 
 The main highlight reel · 4:59

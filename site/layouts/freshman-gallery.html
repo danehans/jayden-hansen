@@ -1,0 +1,14 @@
+{{ define "main" }}
+<header class="page-header container">
+  <p class="eyebrow">{{ .Params.eyebrow }}</p><h1>{{ .Title }}</h1>
+  <div class="page-deck">{{ .Content }}</div>
+  <a class="button button-navy" href="{{ "film/#2025-freshman-highlights" | relURL }}">Watch the 2025 highlights <span aria-hidden="true">↗</span></a>
+</header>
+<section class="container section" aria-labelledby="gallery-heading">
+  <div class="section-heading"><div><p class="eyebrow">A SEASON IN PHOTOGRAPHS</p><h2 id="gallery-heading">Remember the moments.</h2></div><p>Select a photograph to view it larger.<br>Original jersey numbers and compositions preserved.</p></div>
+  <div class="photo-grid">{{ range .Params.photos }}{{ if not .archive }}{{ partial "gallery-photo.html" . }}{{ end }}{{ end }}</div>
+  <details class="photo-archive"><summary>More from freshman year <span>4 photographs</span></summary><div class="photo-grid">{{ range .Params.photos }}{{ if .archive }}{{ partial "gallery-photo.html" . }}{{ end }}{{ end }}</div></details>
+  <p class="photo-credit">Photographs supplied by Jayden’s family. No permission to reuse these photographs is granted by their publication.</p>
+  <div class="gallery-links"><a class="text-link" href="{{ "recruiting/" | relURL }}">Jayden’s current profile →</a><a class="text-link" href="{{ "seasons/2026/" | relURL }}">Continue to the 2026 season →</a></div>
+</section>
+{{ end }}
