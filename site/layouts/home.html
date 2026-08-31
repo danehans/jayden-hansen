@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy"><p class="eyebrow light"><span class="status-dot"></span> TESORO FOOTBALL · QUARTERBACK</p><h1>Jayden<br>Hansen<span class="red-dot">.</span></h1><div class="hero-intro">{{ .Content }}</div><div class="hero-actions"><a class="button button-red" href="{{ "recruiting/" | relURL }}">View recruiting profile <span aria-hidden="true">↗</span></a><a class="text-link light-link" href="{{ "film/" | relURL }}">Explore the film room <span aria-hidden="true">→</span></a></div></div>
+    <div class="number-panel" aria-label="Jersey number 17"><div class="number-top">THE WORK / THE PROGRESS</div><span class="jersey-number">17</span><div class="number-bottom"><span>JAYDEN HANSEN</span><span>QB</span></div></div>
+  </div>
+  <div class="hero-rail"><div class="container"><span>PREPARE WITH PURPOSE.</span><span>PLAY FOR THE TEAM.</span><span>KEEP GETTING BETTER.</span></div></div>
+</section>
+<section class="section container"><div class="section-heading"><div><p class="eyebrow">A CLEARER PICTURE</p><h2>More than a highlight.</h2></div><p>Film you can evaluate. Information you can trust.<br>A record of the work between games.</p></div><div class="feature-grid">
+<a class="feature-card" href="{{ "film/" | relURL }}"><span class="card-index">01 / FILM</span><h3>See the game.</h3><p>Season reels, game highlights, and public footage, each with the context that matters.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+<a class="feature-card" href="{{ "reports/" | relURL }}"><span class="card-index">02 / DEVELOPMENT</span><h3>Follow the work.</h3><p>Approved weekly updates on quarterback development and the Tesoro offense.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+<a class="feature-card" href="{{ "recruiting/" | relURL }}"><span class="card-index">03 / RECRUITING</span><h3>Get to know Jayden.</h3><p>A straightforward profile with confirmed information and room for what comes next.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+</div></section>
+<section class="section section-tint"><div class="container"><div class="section-heading"><div><p class="eyebrow">THE WEEKLY WORK</p><h2>Built one week at a time.</h2></div><a class="text-link" href="{{ "reports/" | relURL }}">All reports <span aria-hidden="true">→</span></a></div>{{ $reports := where site.RegularPages "Section" "reports" }}{{ if $reports }}<div class="entry-grid">{{ range first 3 ($reports.ByDate.Reverse) }}{{ partial "card.html" . }}{{ end }}</div>{{ else }}<div class="empty-inline"><span class="small-number">01</span><div><h3>A deliberate start.</h3><p>The public journal is ready for its first reviewed update. Internal coaching reports and upcoming game plans remain private.</p></div><a class="text-link" href="{{ "seasons/2026/" | relURL }}">2026 archive <span aria-hidden="true">→</span></a></div>{{ end }}</div></section>
+{{ end }}

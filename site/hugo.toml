@@ -1,0 +1,42 @@
+baseURL = 'https://sonof.daneyon.com/'
+locale = 'en-US'
+title = 'Jayden Hansen | Tesoro QB #17'
+timeZone = 'America/Los_Angeles'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term']
+summaryLength = 25
+
+[params]
+description = 'Jayden Hansen, Tesoro quarterback #17. A home for recruiting information, game film, and approved development updates.'
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+
+[outputs]
+home = ['HTML', 'RSS']
+section = ['HTML', 'RSS']
+
+[[menus.main]]
+name = 'Profile'
+pageRef = '/recruiting'
+weight = 10
+[[menus.main]]
+name = 'Film'
+pageRef = '/film'
+weight = 20
+[[menus.main]]
+name = 'Reports'
+pageRef = '/reports'
+weight = 30
+[[menus.main]]
+name = 'Seasons'
+pageRef = '/seasons'
+weight = 40
+[[menus.main]]
+name = 'Contact'
+pageRef = '/contact'
+weight = 50

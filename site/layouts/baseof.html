@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Jayden Hansen home"><span class="brand-mark">JH<span>17</span></span><span class="brand-name">Jayden Hansen<small>TESORO · QUARTERBACK</small></span></a>
+      <nav aria-label="Main navigation">
+        {{ range site.Menus.main }}<a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="footer-name" href="{{ site.Home.RelPermalink }}">Jayden Hansen <span>/ 17</span></a><p>Tesoro quarterback. One week at a time.</p><a href="{{ "contact/" | relURL }}">About & publication standards</a></div><div class="container footer-bottom">Family-managed. Not an official school website. · {{ now.Year }}</div></footer>
+</body>
+</html>

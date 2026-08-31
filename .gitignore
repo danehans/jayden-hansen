@@ -1,0 +1,9 @@
+/site/public/
+/site/resources/
+/site/.hugo_build.lock
+/work/
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*

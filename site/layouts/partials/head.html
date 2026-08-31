@@ -1,0 +1,28 @@
+{{ if and .File (not .Draft) }}
+  {{ if or (ne .Params.audience "public") (ne .Params.approved true) (not .Params.reviewed_by) }}{{ errorf "Publication approval missing: %s" .File.Path }}{{ end }}
+{{ end }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | Jayden Hansen{{ end }}</title>
+<meta name="description" content="{{ .Description | default site.Params.description }}">
+<meta name="theme-color" content="#15263b">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:site_name" content="Jayden Hansen · Tesoro QB #17">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ .Description | default site.Params.description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ if .IsHome }}
+<meta property="og:image" content="{{ "og.png" | absURL }}">
+<meta property="og:image:alt" content="Jayden Hansen — Tesoro quarterback #17">
+<meta name="twitter:image" content="{{ "og.png" | absURL }}">
+<meta name="twitter:image:alt" content="Jayden Hansen — Tesoro quarterback #17">
+<meta name="twitter:card" content="summary_large_image">
+{{ else }}
+<meta name="twitter:card" content="summary">
+{{ end }}
+<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:description" content="{{ .Description | default site.Params.description }}">
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ range .AlternativeOutputFormats }}<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Title }}">{{ end }}

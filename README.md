@@ -1,0 +1,75 @@
+# Jayden Hansen · Tesoro QB #17
+
+Public recruiting and development website. Built from Markdown with Hugo, published by GitHub Actions to GitHub Pages.
+
+- Intended domain: **https://sonof.daneyon.com/**
+- Public source: **danehans/jayden-hansen**
+- Private coaching workspace: **danehans/jayden-hansen-reports** (separate repository)
+
+## Important: this repository is public
+
+Every committed file, draft, pull request, and historical revision may be visible. `draft = true` prevents normal website rendering, **not public source access**. Never put confidential reports here. Do not copy the private five-day El Modena plan into this repository.
+
+The public deployment has no credential, checkout, or dependency that accesses the private reports repository. Publish a separately reviewed public-safe summary, never an automatic export of private analysis. Pattern checks reduce accidental leaks; they cannot determine privacy, truth, or media rights. Human review is mandatory.
+
+## Local use
+
+Requirements: Hugo **0.163.0** (see `.hugo-version`), Python **3.11+**, and Make. No theme download, Node packages, or database required.
+
+```sh
+make build       # source checks, tests, Hugo, generated link/metadata checks
+make serve       # http://localhost:1313; public content only
+```
+
+The generated `site/public/` directory is ignored by Git. To preview public-safe drafts locally, use `hugo server --source site --buildDrafts`; do not enable drafts in the publishing workflow.
+
+## Weekly workflow
+
+1. Create the week's quarterback and offense reports in the **private** repository.
+2. Verify team, uniform, #17, games reviewed, sources, and uncertainty.
+3. Review the full reports privately with the family/coaches.
+4. If appropriate, create a **new, public-safe** summary here:
+
+   ```sh
+   python3 scripts/new_content.py report --date 2026-09-05 --title "Weekly development update" --season 2026 --opponent "El Modena"
+   ```
+
+5. Write only approved-for-public-source content. Select category `Quarterback development` or `Tesoro offense` and fill `params.review_scope`.
+6. After owner review, set `draft = false`, `params.approved = true`, and `params.reviewed_by` to the actual reviewer/date. Resolve all placeholders.
+7. Run `make build`, open a pull request, review changes and checks, then merge to `main` to deploy.
+
+Future-dated entries are not built before their date. There is no scheduled auto-publication: push a reviewed change or manually run the Pages workflow when ready.
+
+## Film
+
+```sh
+python3 scripts/new_content.py film --date 2026-09-05 --title "El Modena game reel" --season 2026 --opponent "El Modena"
+```
+
+Use an approved public Hudl/video link in Markdown, or embed a public YouTube reel with an 11-character video ID:
+
+```text
+{{< youtube id="VIDEO_ID_11" title="Jayden Hansen — game highlights" >}}
+```
+
+Replace the example ID with the real video ID. The embed uses YouTube's privacy-enhanced domain, lazy loading, no autoplay, a descriptive title, and a direct-link fallback. Confirm playback and sharing permission before publishing. Store large video externally; the source check rejects video files and assets over 8 MiB.
+
+## Content and design
+
+`site/content/` holds Markdown, `site/layouts/` reusable Hugo templates, and `site/assets/css/main.css` the responsive theme. Page bundles keep each entry and its optimized images together. Each content page uses TOML front matter (`+++`) with title, description, and explicit public approval metadata.
+
+The launch publishes only owner-supplied identity facts. No fictional photograph, graduation year, measurements, statistics, contact, commitment, or recruiting claim is included. Add those only after confirmation. Profile pages have a print stylesheet for a simple recruiting handout.
+
+## Deployment and domain
+
+The Pages workflow validates pull requests and deploys `main` using GitHub's short-lived token. It does not commit generated HTML or use a personal access token. See [domain setup](docs/domain-setup.md).
+
+## Maintenance
+
+- Run all checks when editing templates or metadata. Tests include private-draft, private-marker, symlink, video, and unapproved-content rejection.
+- Do not bypass failed checks to publish. Fix the content or make an explicitly reviewed policy change.
+- Revert a bad public commit and redeploy for rollback. Removing a file does not erase it from public Git history.
+- The site contains no analytics script or form backend. External video services have their own privacy practices.
+- No blanket license to player photos, film, or written content is granted by making this repository public.
+
+Follow `AGENTS.md` for publication and Git conventions.
