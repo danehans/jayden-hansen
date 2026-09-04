@@ -73,3 +73,8 @@ class FilmRoom(unittest.TestCase):
         for anchor in ('2025-freshman-highlights', 'pop-warner-archive', '4-vert-archive'):
             self.assertIn(f'#{anchor}', self.page.links)
             self.assertIn(f'id="{anchor}"', self.html)
+
+    def test_private_portal_is_an_external_link_only(self):
+        self.assertIn('https://jayden-hansen-reports.danehans.workers.dev/login', self.page.links)
+        self.assertNotIn('CONFIDENTIAL_TESORO_REPORT', self.html)
+        self.assertNotIn('AUTH_PASSWORD_SHA256', self.html)
