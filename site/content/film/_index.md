@@ -1,22 +1,107 @@
 +++
 title = 'Film room'
-description = 'Watch Jayden Hansen’s 2025 freshman highlights and earlier Pop Warner and 4 Vert football reels.'
+description = 'Jayden Hansen’s 2026 varsity highlights, game reels by opponent, 2025 freshman highlights and youth football archive.'
 layout = 'film-room'
 [params]
-eyebrow = 'Watch the work'
+eyebrow = 'Jayden Hansen · Tesoro QB #17'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved channel embeds and the privacy-safe NCSA overview on 2026-08-30; YouTube titles retained, NCSA season context added'
+reviewed_by = 'danehans approved the 2026 YouTube editions, Hudl highlights and game links on 2026-12-16'
+photo = 1835
+photo_alt = 'Jayden Hansen in white behind the Tesoro offensive line before a snap in 2026'
+hudl = 'https://www.hudl.com/video/3/16427381/6b1f875aa7147e076a9b756e'
+hudl_length = '7:12'
+hudl_profile = 'https://www.hudl.com/profile/16427381/Jayden-Hansen/highlights'
+channel = 'https://www.youtube.com/@daneyonhansen'
+
+[[params.editions]]
+id = 'rHjhkBKq8cA'
+title = 'Tesoro Varsity 2026 Highlights (Condensed Edition)'
+label = 'Condensed edition'
+anchor = 'condensed-edition'
+length = '2:08'
+
+[[params.editions]]
+id = 'b8tn8E9kWqo'
+title = 'Tesoro Varsity 2026 Highlights'
+label = 'Full edition'
+anchor = 'full-edition'
+length = '4:35'
+
+[[params.editions]]
+id = 'dawnHi-30D4'
+title = 'Tesoro Varsity 2026 Highlights Extended Cut'
+label = 'Extended cut'
+anchor = 'extended-cut'
+length = '7:40'
+
+[[params.games]]
+opponent = 'El Toro'
+length = '0:25'
+url = 'https://www.hudl.com/video/3/16427381/6a8cbe61ac2c3a0045aa4f2a'
+
+[[params.games]]
+opponent = 'Dana Hills'
+length = '0:19'
+url = 'https://www.hudl.com/video/3/16427381/6b179682c67b1cee4ea7c45c'
+
+[[params.games]]
+opponent = 'El Modena'
+length = '1:24'
+url = 'https://www.hudl.com/video/3/16427381/6af21423ab119269669fd49a'
+
+[[params.games]]
+opponent = 'Charter Oak'
+length = '0:27'
+url = 'https://www.hudl.com/video/3/16427381/6af24a17ab11926966a0c638'
+
+[[params.games]]
+opponent = 'Redlands East Valley'
+length = '0:41'
+url = 'https://www.hudl.com/video/3/16427381/6b179b14cd7ae6bc31df3f55'
+
+[[params.games]]
+opponent = 'Aliso Niguel'
+length = '1:08'
+url = 'https://www.hudl.com/video/3/16427381/6b179c9fc67b1cee4ea8198d'
+
+[[params.games]]
+opponent = 'Newport Harbor'
+length = '0:57'
+url = 'https://www.hudl.com/video/3/16427381/6b17a025c67b1cee4ea843bd'
+
+[[params.games]]
+opponent = 'Trabuco Hills'
+length = '0:42'
+url = 'https://www.hudl.com/video/3/16427381/6b19db4e81707b50d80da55d'
+
+[[params.games]]
+opponent = 'Foothill'
+length = '0:53'
+url = 'https://www.hudl.com/video/3/16427381/6b19e19fbb78ac8832e0ac8d'
+
+[[params.games]]
+opponent = 'Brea Olinda'
+length = '1:07'
+url = 'https://www.hudl.com/video/3/16427381/6b19e3d881707b50d80e2cb2'
 +++
-Highlights from [Jayden Hansen Football Highlights on YouTube](https://www.youtube.com/@daneyonhansen). Start with the 2025 freshman reel, or explore the earlier youth football archive below.
+## 2026 varsity highlights
 
-Video titles are retained from the channel. The youth reels document earlier stages of development; they are not current Tesoro varsity game film. Each player includes a direct YouTube link if embedded playback is unavailable in your browser.
+Jayden Hansen · #17 · Sophomore · Starting quarterback for the Tesoro Titans
 
-For a first look, start with the main freshman reel; use the extended cut for more plays. These are edited highlights, not complete game evaluations. See the [recruiting profile](/recruiting/) for Jayden’s background and college football goal.
+{{< varsity-reels >}}
+
+These are edited highlights. See Jayden’s [recruiting profile](/recruiting/) and [2026 photographs](/seasons/2026/).
+
+## 2026 game highlights
+
+Choose an opponent to watch individual game highlights on Hudl.
+
+{{< game-highlights >}}
 
 ## 2025 freshman highlights
 
-Jayden wore **#2 during his 2025 freshman season**; his current jersey is **#17**. Explore the [2025 photo gallery](/seasons/2025/) alongside these reels.
+Jayden wore **#2 on Tesoro’s frosh team in 2025**. Browse the [freshman photos](/seasons/2025/) alongside these reels.
 
 ### Frosh 2025 Highlights
 

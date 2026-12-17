@@ -1,40 +1,45 @@
 {{ if and .File (not .Draft) }}
   {{ if or (ne .Params.audience "public") (ne .Params.approved true) (not .Params.reviewed_by) }}{{ errorf "Publication approval missing: %s" .File.Path }}{{ end }}
 {{ end }}
+{{ $title := printf "%s | Jayden Hansen" .Title }}
+{{ if .IsHome }}{{ $title = site.Title }}{{ else if eq .Layout "profile" }}{{ $title = printf "Jayden Hansen | Recruiting profile | Class of %v" .Params.graduation_year }}{{ end }}
+{{ $description := .Description | default site.Params.description }}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | Jayden Hansen{{ end }}</title>
-<meta name="description" content="{{ .Description | default site.Params.description }}">
-<meta name="theme-color" content="#15263b">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="theme-color" content="#13253a">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
-<meta property="og:site_name" content="Jayden Hansen · Tesoro QB #17">
-<meta property="og:title" content="{{ .Title }}">
-<meta property="og:description" content="{{ .Description | default site.Params.description }}">
+<meta property="og:site_name" content="Jayden Hansen · Tesoro Varsity QB #17">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{ $preview := false }}
+{{ $alt := .Params.photo_alt }}
 {{ if .IsHome }}
-<meta property="og:image" content="{{ "og.png" | absURL }}">
-<meta property="og:image:alt" content="Jayden Hansen — Tesoro quarterback #17">
-<meta name="twitter:image" content="{{ "og.png" | absURL }}">
-<meta name="twitter:image:alt" content="Jayden Hansen — Tesoro quarterback #17">
-<meta name="twitter:card" content="summary_large_image">
+  {{ $preview = resources.Get "photos/2026/jayden-hansen-qb17.jpg" }}
+  {{ if not $preview }}{{ errorf "Homepage share card is missing" }}{{ end }}
+  {{ $alt = "Jayden Hansen, Tesoro Titans varsity QB #17, Class of 2029, preparing to throw in 2026" }}
 {{ else }}
-{{ with .Params.photo }}
-{{ $photo := resources.Get (printf "photos/2025/freshman-%02d.webp" (int .)) }}
-{{ $preview := $photo.Resize "600x webp q85" }}
-<meta property="og:image" content="{{ $preview.Permalink }}">
-<meta property="og:image:alt" content="{{ $.Params.photo_alt }}">
-<meta property="og:image:width" content="{{ $preview.Width }}">
-<meta property="og:image:height" content="{{ $preview.Height }}">
-<meta name="twitter:image" content="{{ $preview.Permalink }}">
-<meta name="twitter:image:alt" content="{{ $.Params.photo_alt }}">
+  {{ with .Params.photo }}
+    {{ $photo := partial "photo-source.html" . }}
+    {{ $preview = $photo.Resize "600x jpg q87" }}
+  {{ end }}
+{{ end }}
+{{ with $preview }}
+<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:alt" content="{{ $alt }}">
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
+<meta name="twitter:image" content="{{ .Permalink }}">
+<meta name="twitter:image:alt" content="{{ $alt }}">
 <meta name="twitter:card" content="summary_large_image">
 {{ else }}
 <meta name="twitter:card" content="summary">
 {{ end }}
-{{ end }}
-<meta name="twitter:title" content="{{ .Title }}">
-<meta name="twitter:description" content="{{ .Description | default site.Params.description }}">
-{{ $css := slice (resources.Get "css/main.css") (resources.Get "css/film.css") (resources.Get "css/photos.css") (resources.Get "css/private-nav.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+{{ $css := slice (resources.Get "css/main.css") (resources.Get "css/film.css") (resources.Get "css/photos.css") | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ range .AlternativeOutputFormats }}<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Title }}">{{ end }}

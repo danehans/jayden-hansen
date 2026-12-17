@@ -1,9 +1,11 @@
 +++
 title = 'Jayden Hansen'
-description = 'Jayden Hansen, Class of 2029. Tesoro quarterback #17. Explore his recruiting profile, football background, and season highlights.'
+description = 'Jayden Hansen, Class of 2029, is the starting varsity quarterback for the Tesoro Titans. Watch his 2026 sophomore highlights and explore his recruiting profile.'
 [params]
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the privacy-safe NCSA recruiting overview on 2026-08-30'
+reviewed_by = 'danehans approved the varsity homepage, film, photos and player measurements on 2026-12-16'
+photo = 2009
+photo_alt = 'Jayden Hansen in Tesoro’s white number 17 jersey just after releasing a pass in 2026'
 +++
-A quarterback with a goal: earn the opportunity to compete and develop at the college level. Get to know Jayden, watch his season highlights, and follow his growth at Tesoro.
+Jayden is a right-handed quarterback at Tesoro High School in Rancho Santa Margarita, California. He earned the starting varsity job as a sophomore.

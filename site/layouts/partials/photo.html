@@ -1,5 +1,4 @@
-{{ $source := resources.Get (printf "photos/2025/freshman-%02d.webp" (int .number)) }}
-{{ if not $source }}{{ errorf "Missing approved freshman photo %v" .number }}{{ end }}
+{{ $source := partial "photo-source.html" .number }}
 {{ $full := $source.Resize (printf "%dx webp q85" $source.Width) }}
 {{ $small := $source.Resize "360x webp q85" }}
 {{ $medium := $source.Resize "540x webp q85" }}

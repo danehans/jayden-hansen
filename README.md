@@ -7,7 +7,7 @@ Public recruiting and development website. Built from Markdown with Hugo, publis
 - Private coaching workspace: **danehans/jayden-hansen-reports** (separate repository)
 - Private reports login: **https://jayden-hansen-reports.danehans.workers.dev/login**
 
-The navigation and public Reports page link to a separate password-protected
+The footer and public Reports page link to a separate password-protected
 Cloudflare Worker portal. Only the login link belongs here: portal code, reports,
 credentials and deployment remain in the private workspace. GitHub Pages has no
 access to that repository. No public-domain DNS change is required.
@@ -48,13 +48,14 @@ Future-dated entries are not built before their date. There is no scheduled auto
 
 ## Film
 
-The film room embeds ten owner-requested football videos from
-[Jayden Hansen Football Highlights](https://www.youtube.com/@daneyonhansen).
-The curated list lives in `site/content/film/_index.md`, grouped into 2025
-freshman, Pop Warner, and 4 Vert collections. It does not automatically import
-future channel uploads. Video titles and embed metadata were checked against
-YouTube on August 30, 2026; youth footage is labeled separately from varsity film.
-The players load lazily, do not autoplay, and include direct YouTube links.
+The film room opens with three varsity YouTube editions, a direct Hudl season
+reel, and ten individual Hudl highlights organized by opponent. Use the public
+video URLs because the general Hudl profile can redirect signed-out visitors.
+The three 2025 freshman videos and seven youth reels remain in separate sections.
+
+Edit the `editions`, `games` and Hudl fields in `site/content/film/_index.md`.
+The homepage and profile reuse these fields. Videos are curated manually.
+The channel is [Jayden Hansen Football Highlights](https://www.youtube.com/@daneyonhansen).
 
 To add a separate game-film entry:
 
@@ -72,21 +73,22 @@ Replace the example ID with the real video ID. The embed uses YouTube's privacy-
 
 ## Content and design
 
-### Freshman photographs
+### Season photographs
 
-The owner supplied ten photographs and approved their use on August 30, 2026.
-They show Jayden's **2025 freshman season, wearing #2**, not current #17 game
-action. Photo 8 leads the homepage, Photo 5 illustrates the profile, and
-`site/content/seasons/2025/index.md` curates six lead photos plus four additional
-images. The archive and freshman highlight collection link to each other.
+The family approved 16 varsity pictures on December 16, 2026. The homepage
+leads with IMG_2009, the profile uses IMG_1785, the film room uses IMG_1835,
+and the season cover features IMG_1987. The homepage and 2026 gallery both
+read `site/content/seasons/2026/index.md`. The 2025 frosh gallery retains all
+ten freshman photos of Jayden wearing #2. Use #17 for the 2026 varsity season.
 
-Images in `site/assets/photos/2025/` are lossless WebP imports with orientation
-normalized and embedded metadata removed. The supplied JPEGs are not committed.
-Hugo produces appropriately sized compressed WebP display copies without
-upscaling. Original compositions and jersey numbers are retained. Captions do
-not invent game dates, opponents, results, or mechanics assessments.
+Each folder in `site/assets/photos/` contains lossless WebP source photos.
+The 2026 files use the camera number, e.g. `varsity-2009.webp`, exported with
+`cwebp -lossless -metadata none`. Hugo generates responsive WebP display copies
+and JPEG previews. The gallery provides direct links to larger images and
+supports an in-page viewer. See [social card](docs/social-card.md) for the
+homepage sharing image.
 
-`scripts/import_photos.cjs` is an optional one-time import helper requiring
+`scripts/import_photos.cjs` is an optional 2025 import helper requiring
 Sharp (or an existing installation via `PHOTO_SHARP_MODULE`). It is not a build
 dependency. Photographer attribution can be added when supplied; "supplied by
 family" describes provenance, not authorship or a reuse license. New photographs
@@ -98,10 +100,11 @@ The owner approved a privacy-safe NCSA recruiting overview on August 30, 2026.
 It includes Class of 2029, right-handed throwing preference, an adapted personal
 statement, and concise training and multi-sport background. The Division I goal
 is Jayden's aspiration, not a scouting grade or commitment. Training participation
-does not imply endorsement. The profile's Markdown front matter is the source
-for graduation year and throwing hand; the homepage reuses that graduation year.
+does not imply endorsement. The homepage and profile read height, weight, throwing hand, and graduation
+year from `site/content/recruiting/index.md`. The family confirmed height and
+weight on December 16, 2026.
 
-Measurements, testing results, GPA, statistics, and direct recruiting contacts
+Testing results, GPA, statistics, and direct recruiting contacts
 remain withheld pending current family confirmation. Do not copy private account
 pages, birthdates, addresses, family contacts, or coach contacts into this public
 repository. On August 30, 2026, the owner confirmed that the exact NCSA athlete

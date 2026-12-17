@@ -1,29 +1,26 @@
 +++
-title = 'Keep the conversation moving.'
-description = 'Recruiting contact information and publication standards for Jayden Hansen.'
+title = 'Recruiting contact'
+description = 'Find the NCSA profile, varsity highlights and recruiting information for Jayden Hansen, Tesoro quarterback #17, Class of 2029.'
 [params]
-eyebrow = 'Contact & information'
+eyebrow = 'Jayden Hansen · Tesoro Titans'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans confirmed the NCSA profile URL works signed out in a private window on 2026-08-30; direct contact details remain withheld'
+reviewed_by = 'danehans confirmed the public NCSA link on 2026-08-30 and approved the varsity site update on 2026-12-16'
 +++
 ## Recruiting inquiries
 
-Family-approved recruiting contact information will be added here. No personal email address or phone number has been published without confirmation.
+For contact options, visit [Jayden’s public NCSA recruiting profile](https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133).
 
-Visit [Jayden’s public NCSA recruiting profile](https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133) for his complementary recruiting profile and the contact options NCSA makes available to you.
-
-In the meantime, explore his [recruiting overview](/recruiting/) and [season highlights](/film/#2025-freshman-highlights). Coach references and their direct contact details are not published without permission.
+Review his [player profile](/recruiting/), watch the [2026 varsity highlights](/film/#2026-varsity-highlights) or choose [game highlights by opponent](/film/#2026-game-highlights).
 
 ## About this site
 
-This is a family-managed site for Jayden Hansen, Tesoro quarterback #17. It is not an official school website and does not represent a college recruiting service.
+Jayden’s family manages this site independently of Tesoro High School. Jayden wears #17 as the starting varsity quarterback for the Tesoro Titans.
 
 ## Publication standards
 
-- Player information and statistics are published only after confirmation.
-- Public film must be approved for sharing. Private scouting footage is not republished here.
-- Public development updates are distinct from internal coaching assessments.
+- The family confirms player information and statistics before publication.
+- Public film must be approved for sharing. Scouting footage and internal coaching assessments stay private.
 - Corrections to published facts will be acknowledged in the affected entry.
 
 This site does not collect form submissions or use advertising analytics. External video services may apply their own privacy practices when their content is loaded.

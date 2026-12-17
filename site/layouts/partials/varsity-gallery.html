@@ -1,0 +1,17 @@
+{{ $photos := .Params.photos }}
+<div class="photos">
+  {{ range first 3 $photos }}{{ partial "varsity-photo.html" . }}{{ end }}
+</div>
+{{ with after 3 $photos }}
+  <details class="more">
+    <summary>More from sophomore year &nbsp;·&nbsp; {{ len . }} photos</summary>
+    <div class="photos">
+      {{ range . }}{{ partial "varsity-photo.html" . }}{{ end }}
+    </div>
+  </details>
+{{ end }}
+<dialog id="viewer" aria-labelledby="photo-caption">
+  <div><span id="photo-caption"></span><button type="button" autofocus>Close</button></div>
+</dialog>
+{{ $script := resources.Get "js/gallery.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>

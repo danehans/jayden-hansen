@@ -11,3 +11,64 @@
   border-top: 1px solid var(--line);
   padding-top: 36px;
 }
+.film-header {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 36px;
+  padding-block: 36px;
+}
+.film-header img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.film-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.film-choices a {
+  white-space: nowrap;
+}
+.game-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.game-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+  text-decoration: none;
+  font-weight: 500;
+}
+.game-list a:hover {
+  text-decoration: underline;
+}
+.game-list .time {
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .film-header {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .film-header img {
+    aspect-ratio: 2.4;
+    object-fit: cover;
+  }
+  .film-header .actions {
+    margin-top: 10px;
+  }
+  .game-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,10 +1,10 @@
-# Social card
+# Homepage sharing image
 
-The homepage uses `site/static/og.png`, an AI-generated typographic graphic.
-It is not an athlete photograph or school logo. Individual report and film
-pages do not inherit this image as if it depicted their content.
+The homepage Open Graph and X preview uses
+`site/assets/photos/2026/jayden-hansen-qb17.jpg` (1200 × 630). The right side
+features the family-supplied IMG_2014 photograph of Jayden throwing. The left
+side lists his name, quarterback number, class, school team and season.
 
-Design prompt: landscape 1.9:1 editorial sports card; deep navy background,
-warm ivory serif headline, muted red accent, generous safe margins. Exact
-text: “Jayden Hansen”, “TESORO QUARTERBACK”, “#17”. No people, photographs,
-logos, stats, recruiting claims, or additional text.
+The profile, film and season galleries use separate JPEG previews from
+their own photographs. Update the captions and image tests when replacing
+these assets. The original `/og.png` remains available to older links.

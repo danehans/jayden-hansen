@@ -1,0 +1,8 @@
+{{/* The 2025 archive uses sequence numbers. Varsity images use their camera numbers. */}}
+{{ $path := printf "photos/2025/freshman-%02d.webp" (int .) }}
+{{ if ge (int .) 1000 }}
+  {{ $path = printf "photos/2026/varsity-%d.webp" (int .) }}
+{{ end }}
+{{ $source := resources.Get $path }}
+{{ if not $source }}{{ errorf "Missing approved photograph: %s" $path }}{{ end }}
+{{ return $source }}

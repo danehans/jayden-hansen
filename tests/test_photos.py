@@ -31,7 +31,7 @@ class Page(HTMLParser):
             self.figures += 1
 
 
-class FreshmanPhotos(unittest.TestCase):
+class SeasonPhotos(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
@@ -41,23 +41,39 @@ class FreshmanPhotos(unittest.TestCase):
                         '--baseURL', 'https://sonof.daneyon.com/', '--panicOnWarning'],
                        check=True, capture_output=True, text=True)
         cls.html = {route: (cls.output / route / 'index.html').read_text()
-                    for route in ('', 'recruiting', 'seasons/2025', 'film', 'contact', 'reports')}
+                    for route in ('', 'recruiting', 'seasons/2025', 'seasons/2026', 'seasons',
+                                  'film', 'contact', 'reports')}
         cls.pages = {route: Page(html) for route, html in cls.html.items()}
 
-    def test_homepage_leads_with_photo_eight_and_historical_caption(self):
+    def test_homepage_leads_with_throw_and_sophomore_identity(self):
         images = self.pages[''].images
-        self.assertEqual(len(images), 1)
-        self.assertIn('freshman-08', images[0]['src'])
+        self.assertIn('varsity-2009', images[0]['src'])
         self.assertEqual(images[0]['fetchpriority'], 'high')
         self.assertEqual(images[0]['loading'], 'eager')
-        self.assertIn('2025 freshman season · #2', self.html[''])
-        self.assertIn('Current jersey: #17', self.html[''])
-        self.assertNotIn('class="number-panel"', self.html[''])
+        self.assertIn('Frosh team · #2', self.html[''])
+        self.assertIn('Sophomore · Varsity starter · #17', self.html[''])
+        self.assertIn('varsity-1785', self.pages['recruiting'].images[0]['src'])
+        self.assertIn('varsity-1835', self.pages['film'].images[0]['src'])
+        self.assertIn('varsity-1987', self.pages['seasons'].images[0]['src'])
 
-    def test_profile_uses_photo_five_without_changing_current_identity(self):
-        self.assertIn('freshman-05', self.pages['recruiting'].images[0]['src'])
-        self.assertIn('2025 freshman season · #2', self.html['recruiting'])
-        self.assertIn('Quarterback. Number 17.', self.html['recruiting'])
+    def test_approved_measurements_and_starter_status(self):
+        for route in ('', 'recruiting'):
+            for text in ('<dt>Height</dt><dd>6′4″</dd>', '<dt>Weight</dt><dd>185 lbs</dd>',
+                         'Tesoro Titans starting varsity quarterback', 'Sophomore', '#17'):
+                self.assertIn(text, self.html[route])
+            self.assertNotIn('measurements, testing results', self.html[route])
+
+    def test_sophomore_gallery_includes_all_sixteen_photographs(self):
+        numbers = [1727, 1756, 1761, 1785, 1798, 1812, 1827, 1835,
+                   1900, 1933, 1969, 1974, 1987, 2006, 2009, 2014]
+        page = self.pages['seasons/2026']
+        self.assertEqual(len(page.images), 16)
+        for route in ('', 'seasons/2026'):
+            self.assertIn('<details', self.html[route])
+            self.assertIn('<dialog', self.html[route])
+            for number in numbers:
+                self.assertTrue(any(f'varsity-{number}_' in link
+                                    for link in self.pages[route].links))
 
     def test_gallery_contains_all_ten_distinct_photos(self):
         page = self.pages['seasons/2025']
@@ -72,12 +88,16 @@ class FreshmanPhotos(unittest.TestCase):
     def test_photos_are_accessible_responsive_and_do_not_upscale(self):
         for route, page in self.pages.items():
             for image in page.images:
-                self.assertIn('2025', image['alt'])
+                freshman = 'freshman-' in image['src']
+                self.assertIn('2025' if freshman else '2026', image['alt'])
                 self.assertTrue(image['sizes'])
                 width = int(image['width'])
-                self.assertGreater(int(image['height']), width)
-                self.assertLessEqual(width, 717)
-                if route:
+                if freshman:
+                    self.assertGreater(int(image['height']), width)
+                    self.assertLessEqual(width, 717)
+                else:
+                    self.assertIn((width, int(image['height'])), ((720, 1280), (1280, 720)))
+                if route or image is not page.images[0]:
                     self.assertEqual(image['loading'], 'lazy')
                 variants = image['srcset'].split(',')
                 self.assertEqual(len(variants), 3)
@@ -93,12 +113,13 @@ class FreshmanPhotos(unittest.TestCase):
         self.assertIn('id="2025-freshman-highlights"', self.html['film'])
 
     def test_social_images_match_profile_and_gallery(self):
-        self.assertEqual(self.pages[''].meta['og:image'], 'https://sonof.daneyon.com/og.png')
-        for route, number in [('recruiting', 5), ('seasons/2025', 8)]:
+        for route, photo in [('', 'jayden-hansen-qb17.jpg'), ('recruiting', 'varsity-1785'),
+                             ('film', 'varsity-1835'), ('seasons/2026', 'varsity-1987'),
+                             ('seasons/2025', 'freshman-08')]:
             meta = self.pages[route].meta
-            self.assertIn(f'freshman-{number:02}', meta['og:image'])
+            self.assertIn(photo, meta['og:image'])
             self.assertEqual(meta['twitter:image'], meta['og:image'])
-            self.assertIn('2025', meta['og:image:alt'])
+            self.assertIn('2025' if route == 'seasons/2025' else '2026', meta['og:image:alt'])
             self.assertEqual(urlsplit(meta['og:image']).netloc, 'sonof.daneyon.com')
             self.assertTrue((self.output / urlsplit(meta['og:image']).path.lstrip('/')).is_file())
 
@@ -106,7 +127,9 @@ class FreshmanPhotos(unittest.TestCase):
         originals = list((ROOT / 'site/assets/photos/2025').glob('*.webp'))
         self.assertEqual(len(originals), 10)
         self.assertFalse(list((ROOT / 'site/assets/photos/2025').glob('*.jpg')))
-        for path in originals + list((self.output / 'photos/2025').glob('*.webp')):
+        current = list((ROOT / 'site/assets/photos/2026').glob('*.webp'))
+        self.assertEqual(len(current), 16)
+        for path in originals + current + list((self.output / 'photos').rglob('*.webp')):
             data = path.read_bytes()
             self.assertEqual(data[:4], b'RIFF')
             self.assertEqual(data[8:12], b'WEBP')
@@ -143,10 +166,12 @@ class FreshmanPhotos(unittest.TestCase):
             self.assertEqual(meta['og:description'], meta['twitter:description'])
 
     def test_recruiting_page_links_to_existing_reels_without_duplicate_embeds(self):
-        self.assertIn('/film/#frosh-2025-highlights', self.pages['recruiting'].links)
-        self.assertIn('/film/#frosh-2025-highlights-extended-cut', self.pages['recruiting'].links)
+        for route in ('', 'recruiting', 'contact', 'seasons/2026'):
+            self.assertIn('/film/#2026-varsity-highlights', self.pages[route].links)
+            self.assertNotIn('/film/#2025-freshman-highlights', self.pages[route].links)
+        self.assertIn('/film/#extended-cut', self.pages['recruiting'].links)
+        self.assertIn('/film/#full-edition', self.pages['recruiting'].links)
         self.assertNotIn('<iframe', self.html['recruiting'])
-        self.assertIn('/film/#2025-freshman-highlights', self.pages[''].links)
         self.assertIn('/recruiting/', self.pages['film'].links)
 
     def test_unconfirmed_metrics_and_account_contacts_are_not_published(self):
