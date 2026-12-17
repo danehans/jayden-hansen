@@ -59,4 +59,4 @@ alt = 'Jayden Hansen in Tesoro’s light-colored uniform with his hands extended
 archive = true
 +++
 
-Jayden wore **#2 on Tesoro’s frosh team in 2025**. He now wears [#17 as the sophomore varsity starter](/seasons/2026/). These ten photographs come from his freshman year. Individual game dates and opponents have not been assigned to the photographs.
+Jayden wore **#2 on Tesoro’s frosh team in 2025**. He now wears [#17 as a varsity quarterback](/seasons/2026/). These ten photographs come from his freshman year. Individual game dates and opponents have not been assigned to the photographs.

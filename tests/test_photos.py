@@ -51,17 +51,19 @@ class SeasonPhotos(unittest.TestCase):
         self.assertEqual(images[0]['fetchpriority'], 'high')
         self.assertEqual(images[0]['loading'], 'eager')
         self.assertIn('Frosh team · #2', self.html[''])
-        self.assertIn('Sophomore · Varsity starter · #17', self.html[''])
+        self.assertIn('Sophomore · Varsity quarterback · #17', self.html[''])
         self.assertIn('varsity-1785', self.pages['recruiting'].images[0]['src'])
         self.assertIn('varsity-1835', self.pages['film'].images[0]['src'])
         self.assertIn('varsity-1987', self.pages['seasons'].images[0]['src'])
 
-    def test_approved_measurements_and_starter_status(self):
+    def test_approved_measurements_and_quarterback_role(self):
         for route in ('', 'recruiting'):
             for text in ('<dt>Height</dt><dd>6′4″</dd>', '<dt>Weight</dt><dd>185 lbs</dd>',
-                         'Tesoro Titans starting varsity quarterback', 'Sophomore', '#17'):
+                         'Tesoro High School varsity quarterback', 'Sophomore', '#17'):
                 self.assertIn(text, self.html[route])
             self.assertNotIn('measurements, testing results', self.html[route])
+        for route, html in self.html.items():
+            self.assertNotRegex(html.lower(), r'\b(?:starting (?:varsity |at )?quarterback|varsity starter)\b', route)
 
     def test_sophomore_gallery_includes_all_sixteen_photographs(self):
         numbers = [1727, 1756, 1761, 1785, 1798, 1812, 1827, 1835,

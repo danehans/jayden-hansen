@@ -17,7 +17,7 @@ Review his [player profile](/recruiting/), watch the [2026 varsity highlights](/
 
 ## About this site
 
-Jayden’s family manages this site independently of Tesoro High School. Jayden wears #17 as the starting varsity quarterback for the Tesoro Titans.
+Jayden Hansen is a Tesoro High School varsity quarterback and wears #17. His family manages this site independently of the school.
 
 ## Publication standards
 

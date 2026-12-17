@@ -22,7 +22,7 @@
 {{ if .IsHome }}
   {{ $preview = resources.Get "photos/2026/jayden-hansen-qb17.jpg" }}
   {{ if not $preview }}{{ errorf "Homepage share card is missing" }}{{ end }}
-  {{ $alt = "Jayden Hansen, Tesoro Titans varsity QB #17, Class of 2029, preparing to throw in 2026" }}
+  {{ $alt = "Jayden Hansen, Tesoro High School varsity quarterback #17, Class of 2029, preparing to throw in 2026" }}
 {{ else }}
   {{ with .Params.photo }}
     {{ $photo := partial "photo-source.html" . }}

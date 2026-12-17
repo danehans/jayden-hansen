@@ -1,10 +1,10 @@
 +++
 title = '2026 varsity season'
-description = 'Watch Jayden Hansen’s varsity highlights and browse 16 photographs from his sophomore season as Tesoro’s starting quarterback, #17.'
+description = 'Watch highlights and browse 16 photographs from the sophomore season of Jayden Hansen, Tesoro High School varsity quarterback #17.'
 layout = 'season'
 [params]
 season = 2026
-team = 'Sophomore · Varsity starter · #17'
+team = 'Sophomore · Varsity quarterback · #17'
 film_anchor = '2026-varsity-highlights'
 eyebrow = 'Tesoro Titans · #17'
 audience = 'public'
@@ -93,4 +93,4 @@ number = 1835
 title = 'Before the snap'
 alt = 'Jayden behind the offensive line with the stands in the background — 2026 varsity season'
 +++
-As a sophomore, Jayden started at quarterback for the Tesoro Titans wearing **#17**. Explore the season in photographs or watch [highlights by opponent](/film/#2026-game-highlights).
+Jayden wore **#17** and played varsity quarterback at Tesoro High School as a sophomore. Explore the season in photographs or watch [highlights by opponent](/film/#2026-game-highlights).

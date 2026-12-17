@@ -1,6 +1,6 @@
 +++
 title = 'Jayden Hansen'
-description = 'Jayden Hansen, Class of 2029. Right-handed starting quarterback for the Tesoro Titans varsity team. Sophomore · #17 · 2026 game highlights and player profile.'
+description = 'Jayden Hansen, Class of 2029. Tesoro High School varsity quarterback #17. Sophomore · Right-handed · 2026 game highlights and player profile.'
 layout = 'profile'
 [params]
 eyebrow = 'Recruiting profile'
@@ -16,7 +16,7 @@ jersey = 17
 grade = 'Sophomore'
 school = 'Tesoro High School'
 location = 'Rancho Santa Margarita, CA'
-role = 'Tesoro Titans starting varsity quarterback'
+role = 'Tesoro High School varsity quarterback'
 photo = 1785
 photo_alt = 'Jayden Hansen wearing his navy Tesoro number 17 jersey on the field in 2026'
 goal = 'My goal is to earn the opportunity to compete and develop at the Division I level.'
@@ -38,7 +38,7 @@ email = 'dan.selway@gmail.com'
 +++
 ## In my words
 
-I’m Jayden Hansen, a Class of 2029 quarterback at Tesoro High School. I wore #2 on the [freshman team in 2025](/seasons/2025/). This year, I wear #17 as the [starting varsity quarterback](/seasons/2026/) for the Tesoro Titans.
+I’m Jayden Hansen, a Class of 2029 quarterback at Tesoro High School. I wore #2 on the [freshman team in 2025](/seasons/2025/). As a sophomore, I wear #17 and [play quarterback on varsity](/seasons/2026/).
 
 My goal is to earn the opportunity to compete and develop at the Division I level. I value being coachable, accountable, and consistent, and I’m committed to improving in the classroom and on the field.
 
