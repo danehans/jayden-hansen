@@ -136,6 +136,9 @@
   object-position: 50% 36%;
   display: block;
 }
+.season-cover[data-season="2025"] img {
+  object-position: 50% 13%;
+}
 .season-cover h2 {
   font-size: clamp(27px, 3vw, 41px);
   margin: 20px 0 10px;
