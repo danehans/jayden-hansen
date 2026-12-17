@@ -15,11 +15,11 @@ hudl_profile = 'https://www.hudl.com/profile/16427381/Jayden-Hansen/highlights'
 channel = 'https://www.youtube.com/@daneyonhansen'
 
 [[params.editions]]
-id = 'rHjhkBKq8cA'
+id = '0H-bRKCNFqk'
 title = 'Tesoro Varsity 2026 Highlights (Condensed Edition)'
 label = 'Condensed edition'
 anchor = 'condensed-edition'
-length = '2:08'
+length = '1:50'
 
 [[params.editions]]
 id = 'b8tn8E9kWqo'
