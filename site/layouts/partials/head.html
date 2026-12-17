@@ -26,7 +26,12 @@
 {{ else }}
   {{ with .Params.photo }}
     {{ $photo := partial "photo-source.html" . }}
-    {{ $preview = $photo.Resize "600x jpg q87" }}
+    {{ if eq $.Layout "freshman-gallery" }}
+      {{/* Frame the top of the portrait so wide link previews keep the helmet in view. */}}
+      {{ $preview = ($photo.Crop "667x535 Top").Fill "660x346 Center jpg q87" }}
+    {{ else }}
+      {{ $preview = $photo.Resize "600x jpg q87" }}
+    {{ end }}
   {{ end }}
 {{ end }}
 {{ with $preview }}

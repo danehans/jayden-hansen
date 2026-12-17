@@ -87,6 +87,12 @@ class SeasonPhotos(unittest.TestCase):
         self.assertIn('<details', self.html['seasons/2025'])
         self.assertEqual(self.html['seasons/2025'].count('2025 freshman season · #2'), 10)
 
+    def test_freshman_cover_and_share_preview(self):
+        self.assertIn('data-season="2025" href="/seasons/2025/"', self.html['seasons'])
+        meta = self.pages['seasons/2025'].meta
+        self.assertEqual((meta['og:image:width'], meta['og:image:height']), ('660', '346'))
+        self.assertEqual(self.pages['seasons/2025'].images[0]['height'], '1280')
+
     def test_photos_are_accessible_responsive_and_do_not_upscale(self):
         for route, page in self.pages.items():
             for image in page.images:
