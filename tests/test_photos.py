@@ -38,7 +38,7 @@ class SeasonPhotos(unittest.TestCase):
         cls.addClassCleanup(cls.temp.cleanup)
         cls.output = Path(cls.temp.name)
         subprocess.run(['hugo', '--source', str(ROOT / 'site'), '--destination', cls.temp.name,
-                        '--baseURL', 'https://sonof.daneyon.com/', '--panicOnWarning'],
+                        '--baseURL', 'https://www.jayden-hansen.com/', '--panicOnWarning'],
                        check=True, capture_output=True, text=True)
         cls.html = {route: (cls.output / route / 'index.html').read_text()
                     for route in ('', 'recruiting', 'seasons/2025', 'seasons/2026', 'seasons',
@@ -128,7 +128,7 @@ class SeasonPhotos(unittest.TestCase):
             self.assertIn(photo, meta['og:image'])
             self.assertEqual(meta['twitter:image'], meta['og:image'])
             self.assertIn('2025' if route == 'seasons/2025' else '2026', meta['og:image:alt'])
-            self.assertEqual(urlsplit(meta['og:image']).netloc, 'sonof.daneyon.com')
+            self.assertEqual(urlsplit(meta['og:image']).netloc, 'www.jayden-hansen.com')
             self.assertTrue((self.output / urlsplit(meta['og:image']).path.lstrip('/')).is_file())
 
     def test_original_and_display_assets_have_no_embedded_metadata(self):

@@ -1,35 +1,42 @@
-# sonof.daneyon.com — GitHub Pages setup
+# Jayden Hansen’s public website
 
-1. Verify ownership of the domain in GitHub account Settings → Pages. GitHub provides the exact TXT record; use that value rather than inventing one. Verification reduces takeover risk.
-2. In repository Settings → Pages, use **GitHub Actions** as the publishing source.
-3. Add **sonof.daneyon.com** as the custom domain before pointing the subdomain to GitHub.
-4. At the DNS provider for daneyon.com, create:
+[www.jayden-hansen.com](https://www.jayden-hansen.com/) is the primary address for
+the GitHub Pages site in `danehans/jayden-hansen`. The Pages publishing source
+is GitHub Actions. Keep HTTPS enforcement enabled.
 
-   | Type | Host/name | Value |
-   |---|---|---|
-   | CNAME | sonof | danehans.github.io |
+## Squarespace DNS for jayden-hansen.com
 
-   Do not include a repository path or URL scheme. Do not change the apex domain's records or add a wildcard.
-5. Wait for the Pages DNS check and certificate issuance, then enable **Enforce HTTPS**. DNS and certificate availability can take time.
-6. Verify the home page, profile, film room, reports, RSS, and asset URLs at https://sonof.daneyon.com/.
+Keep the GitHub Pages ownership TXT record at `_github-pages-challenge-danehans`.
+The domain is verified under the GitHub account `danehans`. The GitHub Pages
+preset in Squarespace supplies the following web records.
 
-The production Hugo base URL defaults to https://sonof.daneyon.com/. The Actions
-workflow reads the actual Pages base URL and supplies it to both Hugo and the
-generated-link checker. This supports a project path as well as the custom-domain root.
+| Type | Host | Target |
+| --- | --- | --- |
+| CNAME | www | danehans.github.io |
+| A | @ | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
+| AAAA | @ | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 |
 
-## Relationship to the résumé site
+Each IP address has its own record. GitHub Pages redirects the bare domain
+to `www.jayden-hansen.com`. The workflow supplies the Pages base URL to Hugo
+and the generated-link checker. Local builds default to the same HTTPS URL.
 
-`danehans/danehans.github.io` remains the user-site repository for
-`resume.daneyon.com`. This project repository has its **own** Pages custom domain,
-`sonof.daneyon.com`; no content needs to move into the résumé repository.
-Both DNS CNAME records can point to `danehans.github.io`. GitHub routes requests
-using the requested hostname and each repository's Pages domain setting.
+## Legacy links
 
-Without a project-specific custom domain, the project inherits the user site's
-domain and would appear at `resume.daneyon.com/jayden-hansen/`. Setting this
-repository's custom domain overrides that inheritance. Do not change the résumé
-repository or point DNS at `danehans.github.com` (the Pages target ends in `.io`).
+In Squarespace’s Website settings for `daneyon.com`, forward only the `sonof`
+subdomain to `https://www.jayden-hansen.com` with a permanent redirect (301)
+and **Maintain paths**. For example, `https://sonof.daneyon.com/film/` should
+land on `https://www.jayden-hansen.com/film/`. Squarespace forwarding does
+not preserve query parameters.
 
-With a custom Actions deployment, a CNAME file in the build is not needed; the custom domain is configured through Pages settings. Keep the domain verification TXT record. If removing the site later, update/remove the pointing DNS record too.
+The résumé uses a separate `resume` CNAME and the `danehans/danehans.github.io`
+repository. The private reports portal uses its own authenticated Cloudflare
+Worker. Neither is part of this redirect.
 
-References: [GitHub custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), [Hugo on Pages](https://gohugo.io/host-and-deploy/host-on-github-pages/).
+## Verification
+
+Run `make build`. Check HTTPS for the primary site and both redirects, including
+a deep link such as `/recruiting/`. Confirm the canonical and social preview
+URLs point to the primary site.
+
+See [GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+and [Squarespace forwarding](https://support.squarespace.com/hc/en-us/articles/214767107-Forward-a-domain-to-another-URL).
