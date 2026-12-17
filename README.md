@@ -105,19 +105,21 @@ profile read height, weight, throwing hand, and graduation
 year from `site/content/recruiting/index.md`. The family confirmed height and
 weight on December 16, 2026.
 
-The family approved three coaching references on December 16, 2026. Maintain
-them in the recruiting page's `params.coaches` list. The contact page links to
-that section. Keep testing results, GPA, statistics and additional contacts
-private until the family approves them. Do not copy private account pages,
-birthdates, home addresses or family contacts into this public repository.
+The family approved three coaching references on December 16, 2026 and
+Jayden’s and Daneyon’s recruiting email addresses on December 17, 2026.
+Maintain the coaches in `site/content/recruiting/index.md` and the two
+recruiting contacts in `site/content/contact/index.md`. Each page uses its
+own `params.contacts` list. Keep phone numbers, addresses, birthdates and
+private account pages out of this public repository. Keep testing results,
+GPA, statistics and additional contacts private until the family approves them.
 
 On August 30, 2026, the owner confirmed that the exact NCSA athlete
 URL stored in the recruiting page's `params.ncsa_url` displays Jayden's profile
-in a private window without signing in. The profile button and contact page link
-to it; neither embeds NCSA nor imports account details. The source/build checks
-allow that reviewed URL only, continuing to reject other clientrms routes and
-URL suffixes. A family-approved recruiting email can later be added to the
-contact page. Profile pages retain a print stylesheet for a recruiting handout.
+in a private window without signing in. The homepage and recruiting profile
+link to NCSA. Recruiting inquiries go to the direct email links on the contact
+page. The source/build checks allow only that reviewed NCSA URL and reject
+other clientrms routes and URL suffixes. Profile pages retain a print
+stylesheet for a recruiting handout.
 
 ## Deployment and domain
 

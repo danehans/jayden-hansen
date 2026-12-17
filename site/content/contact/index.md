@@ -1,17 +1,28 @@
 +++
 title = 'Recruiting contact'
-description = 'Find the NCSA profile, varsity highlights and recruiting information for Jayden Hansen, Tesoro quarterback #17, Class of 2029.'
+description = 'Email Jayden Hansen or his father, Daneyon, about recruiting. Jayden plays quarterback at Tesoro High School and graduates in 2029.'
+summary = 'Recruiting contacts and coaching references for Jayden Hansen, Tesoro High School quarterback, Class of 2029.'
 [params]
 eyebrow = 'Jayden Hansen · Tesoro Titans'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans confirmed the public NCSA link on 2026-08-30 and approved the varsity site update and coaching contacts on 2026-12-16'
+reviewed_by = 'danehans approved the varsity site and coaching contacts on 2026-12-16 and the two recruiting email addresses on 2026-12-17'
+
+[[params.contacts]]
+name = 'Jayden Hansen'
+role = 'Quarterback · Class of 2029'
+email = 'jaydenmateohansen@gmail.com'
+
+[[params.contacts]]
+name = 'Daneyon Hansen'
+role = 'Jayden’s father'
+email = 'daneyonhansen@gmail.com'
 +++
 ## Recruiting inquiries
 
-Contact Jayden through [his NCSA profile](https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133).
+{{< contact-list heading="recruiting-inquiries" >}}
 
-Need a reference? [Coaching Contacts](/recruiting/#coaching-contacts) lists email addresses for Jayden’s high school coaches and his private quarterback coach.
+For references, contact [Jayden’s high school and private quarterback coaches](/recruiting/#coaching-contacts).
 
 Review his [player profile](/recruiting/), watch the [2026 varsity highlights](/film/#2026-varsity-highlights) or choose [game highlights by opponent](/film/#2026-game-highlights).
 

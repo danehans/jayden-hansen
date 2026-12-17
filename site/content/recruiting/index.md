@@ -6,7 +6,7 @@ layout = 'profile'
 eyebrow = 'Recruiting profile'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the profile and NCSA link on 2026-08-30 and confirmed the varsity update, height, weight, planned Elite 11 attendance and coaching contacts on 2026-12-16'
+reviewed_by = 'danehans approved the profile and NCSA link on 2026-08-30, confirmed the varsity update, height, weight, planned Elite 11 attendance and coaching contacts on 2026-12-16, and approved direct recruiting email on 2026-12-17'
 ncsa_url = 'https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133'
 graduation_year = 2029
 throwing_hand = 'Right'
@@ -21,17 +21,17 @@ photo = 1785
 photo_alt = 'Jayden Hansen wearing his navy Tesoro number 17 jersey on the field in 2026'
 goal = 'My goal is to earn the opportunity to compete and develop at the Division I level.'
 
-[[params.coaches]]
+[[params.contacts]]
 name = 'Ernest “Ernie” Bucher'
 role = 'Head Football Coach, Tesoro High School'
 email = 'eebucher@capousd.org'
 
-[[params.coaches]]
+[[params.contacts]]
 name = 'Mike Zangl'
 role = 'Former Head Football Coach, Tesoro High School'
 email = 'mezangl@capousd.org'
 
-[[params.coaches]]
+[[params.contacts]]
 name = 'Dan Selway'
 role = 'Private Quarterback Coach'
 email = 'dan.selway@gmail.com'
@@ -56,10 +56,10 @@ I also grew up playing club basketball and baseball. Those sports are part of my
 
 ## Coaching Contacts
 
-{{< coaching-contacts >}}
+{{< contact-list heading="coaching-contacts" >}}
 
 ## Recruiting connections
 
-Visit my [NCSA profile](https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133) for recruiting inquiries or see the [contact page](/contact/).
+For recruiting inquiries, [email me or my dad, Daneyon](/contact/#recruiting-inquiries).
 
 Detailed evaluations, weekly coaching reports, and upcoming game plans remain private.
