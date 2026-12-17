@@ -183,17 +183,28 @@ class SeasonPhotos(unittest.TestCase):
         self.assertNotIn('<iframe', self.html['recruiting'])
         self.assertIn('/recruiting/', self.pages['film'].links)
 
-    def test_only_approved_coaching_contacts_are_linked_on_the_profile(self):
+    def test_only_approved_emails_appear_on_each_contact_list(self):
         self.assertIn('/recruiting/#coaching-contacts', self.pages['contact'].links)
+        self.assertIn('/contact/#recruiting-inquiries', self.pages['recruiting'].links)
         self.assertIn('#coaching-contacts', self.pages['recruiting'].links)
         self.assertIn('<h2 id="coaching-contacts">Coaching Contacts</h2>', self.html['recruiting'])
-        approved = ['mailto:eebucher@capousd.org', 'mailto:mezangl@capousd.org',
-                    'mailto:dan.selway@gmail.com']
+        self.assertIn('<h2 id="recruiting-inquiries">Recruiting inquiries</h2>', self.html['contact'])
+        approved = {
+            'recruiting/index.html': ['eebucher@capousd.org', 'mezangl@capousd.org',
+                                      'dan.selway@gmail.com'],
+            'contact/index.html': ['jaydenmateohansen@gmail.com', 'daneyonhansen@gmail.com'],
+        }
         for path in self.output.rglob('*.html'):
-            links = Page(path.read_text()).links
+            html = path.read_text()
+            links = Page(html).links
             emails = [link for link in links if link.lower().startswith('mailto:')]
-            expected = approved if path == self.output / 'recruiting/index.html' else []
-            self.assertEqual(emails, expected, str(path))
+            expected = approved.get(path.relative_to(self.output).as_posix(), [])
+            self.assertEqual(emails, ['mailto:' + email for email in expected], str(path))
+            for email in expected:
+                self.assertIn(f'href="mailto:{email}">{email}</a>', html)
+        for path in self.output.rglob('*.xml'):
+            for email in approved['contact/index.html']:
+                self.assertNotIn(email, path.read_text(), str(path))
 
     def test_unconfirmed_metrics_and_account_contacts_are_not_published(self):
         for html in self.html.values():
@@ -206,10 +217,11 @@ class SeasonPhotos(unittest.TestCase):
         self.assertIn('2024 season, as identified', self.html['film'])
         self.assertIn('2023 season, as identified', self.html['film'])
 
-    def test_confirmed_ncsa_profile_is_linked_not_embedded(self):
+    def test_ncsa_profile_is_separate_from_direct_inquiries(self):
         url = 'https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133'
-        for route in ('recruiting', 'contact'):
-            self.assertIn(url, self.pages[route].links)
+        for route in ('', 'recruiting'):
+            self.assertEqual(self.pages[route].links.count(url), 1)
             self.assertNotIn('<iframe', self.html[route])
             self.assertNotIn('sharing link is awaiting confirmation', self.html[route])
         self.assertIn('View NCSA Profile', self.html['recruiting'])
+        self.assertNotIn('ncsasports.org', self.html['contact'])
