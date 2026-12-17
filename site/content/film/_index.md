@@ -87,7 +87,7 @@ url = 'https://www.hudl.com/video/3/16427381/6b19e3d881707b50d80e2cb2'
 +++
 ## 2026 varsity highlights
 
-Jayden Hansen · #17 · Sophomore · Starting quarterback for the Tesoro Titans
+Jayden Hansen · #17 · Sophomore · Tesoro High School varsity quarterback
 
 {{< varsity-reels >}}
 

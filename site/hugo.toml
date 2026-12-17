@@ -7,7 +7,7 @@ disableKinds = ['taxonomy', 'term']
 summaryLength = 25
 
 [params]
-description = 'Jayden Hansen, Class of 2029. Tesoro Titans starting varsity quarterback #17. Recruiting profile and season highlights.'
+description = 'Jayden Hansen, Class of 2029. Tesoro High School varsity quarterback #17. Recruiting profile and season highlights.'
 
 [markup.goldmark.renderer]
 unsafe = false
