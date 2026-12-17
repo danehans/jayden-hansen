@@ -102,7 +102,7 @@ def check(destination: Path, base_url: str) -> list[str]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("destination", type=Path)
-    parser.add_argument("--base-url", default="https://sonof.daneyon.com/")
+    parser.add_argument("--base-url", default="https://www.jayden-hansen.com/")
     args = parser.parse_args()
     problems = check(args.destination.resolve(), args.base_url)
     for problem in problems:

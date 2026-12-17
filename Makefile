@@ -1,6 +1,6 @@
 .PHONY: check test build serve new-report
 PYTHON ?= python3
-BASE_URL ?= https://sonof.daneyon.com/
+BASE_URL ?= https://www.jayden-hansen.com/
 
 check:
 	$(PYTHON) scripts/check_content.py

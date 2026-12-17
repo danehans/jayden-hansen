@@ -81,7 +81,7 @@ class PublicationChecks(unittest.TestCase):
         dest = self.root / "output"
         dest.mkdir()
         (dest / "index.html").write_text('<title>Test</title><main><h1>Test</h1><a href="/missing/">Missing</a></main>')
-        self.assertTrue(any("broken local link" in e for e in check(dest.resolve(), "https://sonof.daneyon.com/")))
+        self.assertTrue(any("broken local link" in e for e in check(dest.resolve(), "https://www.jayden-hansen.com/")))
 
 
 if __name__ == "__main__":

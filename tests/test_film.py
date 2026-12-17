@@ -45,7 +45,7 @@ class FilmRoom(unittest.TestCase):
         cls.addClassCleanup(cls.temp.cleanup)
         subprocess.run(['hugo', '--source', str(ROOT / 'site'),
                         '--destination', cls.temp.name,
-                        '--baseURL', 'https://sonof.daneyon.com/',
+                        '--baseURL', 'https://www.jayden-hansen.com/',
                         '--panicOnWarning'], check=True, capture_output=True, text=True)
         cls.html = (Path(cls.temp.name) / 'film/index.html').read_text()
         cls.page = Embeds()

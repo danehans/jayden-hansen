@@ -2,7 +2,8 @@
 
 Public recruiting and development website. Built from Markdown with Hugo, published by GitHub Actions to GitHub Pages.
 
-- Intended domain: **https://sonof.daneyon.com/**
+- [www.jayden-hansen.com](https://www.jayden-hansen.com/) is the primary domain.
+- [sonof.daneyon.com](https://sonof.daneyon.com/) redirects to the same paths on the primary domain.
 - Public source: **danehans/jayden-hansen**
 - Private coaching workspace: **danehans/jayden-hansen-reports** (separate repository)
 - Private reports login: **https://jayden-hansen-reports.danehans.workers.dev/login**
