@@ -6,7 +6,7 @@ layout = 'profile'
 eyebrow = 'Recruiting profile'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the profile and NCSA link on 2026-08-30 and confirmed the varsity update, height, weight and planned Elite 11 attendance on 2026-12-16'
+reviewed_by = 'danehans approved the profile and NCSA link on 2026-08-30 and confirmed the varsity update, height, weight, planned Elite 11 attendance and coaching contacts on 2026-12-16'
 ncsa_url = 'https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133'
 graduation_year = 2029
 throwing_hand = 'Right'
@@ -20,6 +20,21 @@ role = 'Tesoro Titans starting varsity quarterback'
 photo = 1785
 photo_alt = 'Jayden Hansen wearing his navy Tesoro number 17 jersey on the field in 2026'
 goal = 'My goal is to earn the opportunity to compete and develop at the Division I level.'
+
+[[params.coaches]]
+name = 'Ernest “Ernie” Bucher'
+role = 'Head Football Coach, Tesoro High School'
+email = 'eebucher@capousd.org'
+
+[[params.coaches]]
+name = 'Mike Zangl'
+role = 'Former Head Football Coach, Tesoro High School'
+email = 'mezangl@capousd.org'
+
+[[params.coaches]]
+name = 'Dan Selway'
+role = 'Private Quarterback Coach'
+email = 'dan.selway@gmail.com'
 +++
 ## In my words
 
@@ -39,7 +54,9 @@ My development has included quarterback training with Dan Selway and Ryan Porter
 
 I also grew up playing club basketball and baseball. Those sports are part of my athletic background as I continue developing as a quarterback.
 
-Training participation is shared as background, not as an endorsement by a coach or organization.
+## Coaching Contacts
+
+{{< coaching-contacts >}}
 
 ## Recruiting connections
 

@@ -99,15 +99,18 @@ still require owner approval and appropriate publishing permission.
 The owner approved a privacy-safe NCSA recruiting overview on August 30, 2026.
 It includes Class of 2029, right-handed throwing preference, an adapted personal
 statement, and concise training and multi-sport background. The Division I goal
-is Jayden's aspiration, not a scouting grade or commitment. Training participation
-does not imply endorsement. The homepage and profile read height, weight, throwing hand, and graduation
+is Jayden's aspiration, not a scouting grade or commitment. The homepage and
+profile read height, weight, throwing hand, and graduation
 year from `site/content/recruiting/index.md`. The family confirmed height and
 weight on December 16, 2026.
 
-Testing results, GPA, statistics, and direct recruiting contacts
-remain withheld pending current family confirmation. Do not copy private account
-pages, birthdates, addresses, family contacts, or coach contacts into this public
-repository. On August 30, 2026, the owner confirmed that the exact NCSA athlete
+The family approved three coaching references on December 16, 2026. Maintain
+them in the recruiting page's `params.coaches` list. The contact page links to
+that section. Keep testing results, GPA, statistics and additional contacts
+private until the family approves them. Do not copy private account pages,
+birthdates, home addresses or family contacts into this public repository.
+
+On August 30, 2026, the owner confirmed that the exact NCSA athlete
 URL stored in the recruiting page's `params.ncsa_url` displays Jayden's profile
 in a private window without signing in. The profile button and contact page link
 to it; neither embeds NCSA nor imports account details. The source/build checks
