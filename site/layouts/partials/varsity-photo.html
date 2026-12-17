@@ -1,0 +1,9 @@
+{{ $source := partial "photo-source.html" .number }}
+{{ $full := $source.Resize (printf "%dx webp q85" $source.Width) }}
+{{ $wide := gt $full.Width $full.Height }}
+<figure class="{{ if $wide }}wide{{ else }}portrait{{ end }}">
+  <a href="{{ $full.RelPermalink }}" aria-label="Enlarge {{ .title }}">
+    {{ partial "photo.html" (dict "number" .number "alt" .alt "sizes" (cond $wide "(max-width: 760px) 90vw, 600px" "(max-width: 760px) 45vw, 385px")) }}
+  </a>
+  <figcaption>{{ .title }}</figcaption>
+</figure>

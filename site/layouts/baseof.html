@@ -4,16 +4,32 @@
   {{ partial "head.html" . }}
 </head>
 <body>
+  {{ $film := (site.GetPage "/film").Params }}
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Jayden Hansen home"><span class="brand-mark">JH<span>17</span></span><span class="brand-name">Jayden Hansen<small>TESORO · QUARTERBACK</small></span></a>
-      <nav aria-label="Main navigation">
-        {{ range site.Menus.main }}<a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+    <div class="wrap">
+      <a href="{{ site.Home.RelPermalink }}" class="word" aria-label="Jayden Hansen home">
+        <span class="monogram">JH<sup>17</sup></span><span class="brandtext">Jayden Hansen<small>TESORO FOOTBALL</small></span>
+      </a>
+      <nav aria-label="Main">
+        {{ range site.Menus.main }}
+          <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ else if $.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+        <a class="navout" href="{{ $film.hudl }}">Hudl ↗</a>
       </nav>
     </div>
   </header>
   <main id="main">{{ block "main" . }}{{ end }}</main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="footer-name" href="{{ site.Home.RelPermalink }}">Jayden Hansen <span>/ 17</span></a><p>Tesoro quarterback. One week at a time.</p><a href="{{ "contact/" | relURL }}">About & publication standards</a></div><div class="container footer-bottom">Family-managed. Not an official school website. · {{ now.Year }}</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="{{ site.Home.RelPermalink }}" class="word">Jayden Hansen &nbsp; / &nbsp; #17</a>
+      <a href="{{ $film.channel }}">YouTube ↗</a>
+      <a href="{{ $film.hudl }}">Hudl ↗</a>
+      <a href="{{ "reports/" | relURL }}">Reports</a>
+      <a href="https://jayden-hansen-reports.danehans.workers.dev/login">Private reports ↗</a>
+      <a href="{{ "contact/" | relURL }}">Contact &amp; publication standards</a>
+    </div>
+    <p class="note">Family-managed site · Independent of Tesoro High School · {{ now.Year }}</p>
+  </footer>
 </body>
 </html>

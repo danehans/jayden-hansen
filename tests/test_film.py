@@ -8,6 +8,9 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
+    'rHjhkBKq8cA': 'Tesoro Varsity 2026 Highlights (Condensed Edition)',
+    'b8tn8E9kWqo': 'Tesoro Varsity 2026 Highlights',
+    'dawnHi-30D4': 'Tesoro Varsity 2026 Highlights Extended Cut',
     'AmFFH634R0Y': 'Frosh 2025 Highlights',
     'MrZAqJYsIb0': 'Frosh 2025 Highlights (Trailer)',
     'RQ2u8m8uJD4': 'Frosh 2025 Highlights (Extended Cut)',
@@ -70,9 +73,25 @@ class FilmRoom(unittest.TestCase):
             self.assertIn(f'https://www.youtube.com/watch?v={video_id}', self.page.links)
 
     def test_collection_navigation_matches_headings(self):
-        for anchor in ('2025-freshman-highlights', 'pop-warner-archive', '4-vert-archive'):
+        for anchor in ('2026-varsity-highlights', '2026-game-highlights',
+                       '2025-freshman-highlights', 'pop-warner-archive', '4-vert-archive'):
             self.assertIn(f'#{anchor}', self.page.links)
             self.assertIn(f'id="{anchor}"', self.html)
+
+    def test_varsity_reels_lead_and_hudl_games_are_public_links(self):
+        self.assertEqual([frame['src'].split('/')[-1] for frame in self.page.frames[:3]],
+                         ['rHjhkBKq8cA', 'b8tn8E9kWqo', 'dawnHi-30D4'])
+        prefix = 'https://www.hudl.com/video/3/16427381/'
+        reels = {url for url in self.page.links if url.startswith(prefix)}
+        self.assertIn(prefix + '6b1f875aa7147e076a9b756e', reels)
+        self.assertEqual(len(reels), 11)
+        self.assertIn('https://www.hudl.com/profile/16427381/Jayden-Hansen/highlights',
+                      self.page.links)
+        self.assertNotIn('app.hudl.com', self.html)
+        for opponent in ('El Toro', 'Dana Hills', 'El Modena', 'Charter Oak',
+                         'Redlands East Valley', 'Aliso Niguel', 'Newport Harbor',
+                         'Trabuco Hills', 'Foothill', 'Brea Olinda'):
+            self.assertIn(opponent, self.html)
 
     def test_private_portal_is_an_external_link_only(self):
         self.assertIn('https://jayden-hansen-reports.danehans.workers.dev/login', self.page.links)

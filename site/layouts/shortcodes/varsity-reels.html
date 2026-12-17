@@ -1,0 +1,9 @@
+{{ $film := .Page.Params }}
+<div class="film-choices">
+  {{ range $film.editions }}<a href="#{{ .anchor }}">{{ .label }} · {{ .length }}</a>{{ end }}
+  <a href="{{ $film.hudl }}">Hudl · {{ $film.hudl_length }} ↗</a>
+</div>
+{{ range $film.editions }}
+  <h3 id="{{ .anchor }}">{{ .label }} · {{ .length }}</h3>
+  {{ partial "youtube.html" . }}
+{{ end }}

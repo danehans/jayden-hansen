@@ -1,20 +1,26 @@
 {{ define "main" }}
-<header class="page-header container">
-  <p class="eyebrow">{{ .Params.eyebrow }}</p>
-  <h1>{{ .Title }}</h1>
-  <p class="page-deck">{{ .Description }}</p>
+<header class="page-header container film-header">
+  <div>
+    <p class="eyebrow">{{ .Params.eyebrow }}</p>
+    <h1>{{ .Title }}</h1>
+    <div class="actions">
+      <a class="btn" href="#2026-varsity-highlights">2026 varsity highlights ↓</a>
+      <a href="#2026-game-highlights">Browse by opponent ↓</a>
+    </div>
+  </div>
+  {{ partial "photo.html" (dict "number" .Params.photo "alt" .Params.photo_alt "sizes" "(max-width: 760px) 90vw, 460px") }}
 </header>
 <div class="container article-layout">
   <aside class="toc" aria-label="Film categories">
-    <p class="eyebrow">JUMP TO A COLLECTION</p>
+    <p class="eyebrow">Jump to a collection</p>
     {{ .Fragments.ToHTML 2 2 false | safeHTML }}
   </aside>
   <div class="prose film-room">{{ .Content }}</div>
 </div>
-{{ if .Pages }}
+{{ with .Pages }}
 <section class="container section" aria-label="Additional game film">
   <div class="section-heading"><h2>More game film</h2></div>
-  <div class="entry-grid">{{ range .Pages.ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div>
+  <div class="entry-grid">{{ range .ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div>
 </section>
 {{ end }}
 {{ end }}

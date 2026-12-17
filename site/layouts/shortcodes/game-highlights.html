@@ -1,0 +1,6 @@
+<ul class="game-list">
+  {{ range .Page.Params.games }}
+    <li><a href="{{ .url }}"><span>{{ .opponent }}</span><span class="time">{{ .length }} ↗</span></a></li>
+  {{ end }}
+</ul>
+<p><a href="{{ .Page.Params.hudl_profile }}">Jayden’s Hudl highlights profile ↗</a> (may require sign-in) · <a href="{{ .Page.Params.channel }}">YouTube channel ↗</a></p>

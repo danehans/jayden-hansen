@@ -1,29 +1,37 @@
 +++
 title = 'Jayden Hansen'
-description = 'Jayden Hansen, Class of 2029: right-handed Tesoro quarterback #17. Personal introduction, football development, and highlights.'
+description = 'Jayden Hansen, Class of 2029. Right-handed starting quarterback for the Tesoro Titans varsity team. Sophomore · #17 · 2026 game highlights and player profile.'
 layout = 'profile'
 [params]
 eyebrow = 'Recruiting profile'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the NCSA overview and confirmed the profile URL works signed out in a private window on 2026-08-30'
+reviewed_by = 'danehans approved the profile and NCSA link on 2026-08-30 and confirmed the varsity update, height and weight on 2026-12-16'
 ncsa_url = 'https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133'
 graduation_year = 2029
 throwing_hand = 'Right'
-photo = 5
-photo_alt = 'Black-and-white photograph of Jayden Hansen in Tesoro’s number 2 uniform during the 2025 freshman season'
+height = '6′4″'
+weight = '185 lbs'
+jersey = 17
+grade = 'Sophomore'
+school = 'Tesoro High School'
+location = 'Rancho Santa Margarita, CA'
+role = 'Tesoro Titans starting varsity quarterback'
+photo = 1785
+photo_alt = 'Jayden Hansen wearing his navy Tesoro number 17 jersey on the field in 2026'
+goal = 'My goal is to earn the opportunity to compete and develop at the Division I level.'
 +++
 ## In my words
 
-I’m Jayden Hansen, a Class of 2029 quarterback at Tesoro High School. My goal is to earn the opportunity to compete and develop at the Division I level. I value being coachable, accountable, and consistent, and I’m committed to improving in the classroom and on the field.
+I’m Jayden Hansen, a Class of 2029 quarterback at Tesoro High School. I wore #2 on the [freshman team in 2025](/seasons/2025/). This year, I wear #17 as the [starting varsity quarterback](/seasons/2026/) for the Tesoro Titans.
 
-## Start with the film
+My goal is to earn the opportunity to compete and develop at the Division I level. I value being coachable, accountable, and consistent, and I’m committed to improving in the classroom and on the field.
 
-Watch the [2025 freshman highlights](/film/#frosh-2025-highlights) for a first look, then explore the [extended cut](/film/#frosh-2025-highlights-extended-cut) for more plays. The [Film Room](/film/) keeps high-school footage separate from earlier youth reels.
+## 2026 varsity film
 
-These are edited highlights, not a complete snap-by-snap evaluation. Footage is labeled by season; older reels are not presented as current varsity film.
+Start with the [condensed highlights](/film/#2026-varsity-highlights), watch the [full edition](/film/#full-edition) or [extended cut](/film/#extended-cut), or choose a [game by opponent](/film/#2026-game-highlights). These reels show selected plays from my sophomore season.
 
-## Development and athletic background
+## Training and athletic background
 
 My development has included quarterback training with Dan Selway and Ryan Porter, participation in QB Summit, and off-season speed and agility training at The Athlete Performance Factory.
 
@@ -31,16 +39,8 @@ I also grew up playing club basketball and baseball. Those sports are part of my
 
 Training participation is shared as background, not as an endorsement by a coach or organization.
 
-## A new chapter, the same team
-
-Jayden wore **#2 during his 2025 freshman season**. Today, he wears **#17**. The photographs here look back at that freshman year; the [2025 archive](/seasons/2025/) brings those moments together with his freshman highlights.
-
 ## Recruiting connections
 
-Use the **View NCSA Profile** button above to explore Jayden’s public recruiting profile on NCSA. It complements the introduction and film collected here; NCSA controls the information and contact options available on its site.
+Visit my [NCSA profile](https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133) for recruiting inquiries or see the [contact page](/contact/).
 
-A family-approved direct recruiting contact will be added here once confirmed. Private contact information is not copied from NCSA to this website.
-
-Current measurements, testing results, GPA, and statistics are held for family confirmation before publication. This page does not present recruiting projections as established facts.
-
-Detailed performance critiques, weekly coaching reports, and upcoming game plans remain private. This site provides the public overview, not the internal coaching assessment.
+Detailed evaluations, weekly coaching reports, and upcoming game plans remain private.
