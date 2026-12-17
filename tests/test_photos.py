@@ -157,8 +157,9 @@ class SeasonPhotos(unittest.TestCase):
         for text in ('Class of 2029', 'Graduation class', 'Throwing hand',
                      '<dd>Right</dd>', 'earn the opportunity', 'Division I level',
                      'Dan Selway', 'Ryan Porter', 'QB Summit',
-                     'club basketball and baseball', 'not as an endorsement'):
+                     'club basketball and baseball'):
             self.assertIn(text, html)
+        self.assertNotIn('Training participation is shared', html)
         self.assertIn('CLASS OF 2029', self.html[''])
         for route in ('', 'recruiting'):
             meta = self.pages[route].meta
@@ -174,10 +175,21 @@ class SeasonPhotos(unittest.TestCase):
         self.assertNotIn('<iframe', self.html['recruiting'])
         self.assertIn('/recruiting/', self.pages['film'].links)
 
+    def test_only_approved_coaching_contacts_are_linked_on_the_profile(self):
+        self.assertIn('/recruiting/#coaching-contacts', self.pages['contact'].links)
+        self.assertIn('#coaching-contacts', self.pages['recruiting'].links)
+        self.assertIn('<h2 id="coaching-contacts">Coaching Contacts</h2>', self.html['recruiting'])
+        approved = ['mailto:eebucher@capousd.org', 'mailto:mezangl@capousd.org',
+                    'mailto:dan.selway@gmail.com']
+        for path in self.output.rglob('*.html'):
+            links = Page(path.read_text()).links
+            emails = [link for link in links if link.lower().startswith('mailto:')]
+            expected = approved if path == self.output / 'recruiting/index.html' else []
+            self.assertEqual(emails, expected, str(path))
+
     def test_unconfirmed_metrics_and_account_contacts_are_not_published(self):
         for html in self.html.values():
-            for withheld in ('175 lb', '3.4/4.0', '4.95', '165 lb',
-                             'mailto:', 'tel:'):
+            for withheld in ('175 lb', '3.4/4.0', '4.95', '165 lb', 'tel:'):
                 self.assertNotIn(withheld, html)
         self.assertIn('weekly coaching reports', self.html['recruiting'])
         self.assertIn('remain private', self.html['recruiting'])

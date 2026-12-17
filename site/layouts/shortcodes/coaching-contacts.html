@@ -1,0 +1,8 @@
+<ul class="coaching-contacts" aria-labelledby="coaching-contacts">
+  {{ range .Page.Params.coaches }}
+    <li>
+      <div><strong>{{ .name }}</strong><span>{{ .role }}</span></div>
+      <a href="mailto:{{ .email }}">{{ .email }}</a>
+    </li>
+  {{ end }}
+</ul>

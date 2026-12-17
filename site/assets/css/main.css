@@ -928,6 +928,33 @@ dialog button {
   font-family: Georgia, serif;
   margin: 5px 0 0;
 }
+.coaching-contacts {
+  container-type: inline-size;
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.coaching-contacts li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25em 1em;
+  padding: 0.85em 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+  break-inside: avoid;
+}
+.coaching-contacts span {
+  display: block;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+@container (max-width: 34em) {
+  .coaching-contacts li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 .draft-banner,
 .correction {
   padding: 16px;
