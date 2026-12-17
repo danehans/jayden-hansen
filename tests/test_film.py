@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
-    'rHjhkBKq8cA': 'Tesoro Varsity 2026 Highlights (Condensed Edition)',
+    '0H-bRKCNFqk': 'Tesoro Varsity 2026 Highlights (Condensed Edition)',
     'b8tn8E9kWqo': 'Tesoro Varsity 2026 Highlights',
     'dawnHi-30D4': 'Tesoro Varsity 2026 Highlights Extended Cut',
     'AmFFH634R0Y': 'Frosh 2025 Highlights',
@@ -78,9 +78,15 @@ class FilmRoom(unittest.TestCase):
             self.assertIn(f'#{anchor}', self.page.links)
             self.assertIn(f'id="{anchor}"', self.html)
 
+    def test_homepage_features_condensed_reel_and_runtime(self):
+        home = (Path(self.temp.name) / 'index.html').read_text()
+        self.assertIn('href="https://youtu.be/0H-bRKCNFqk"', home)
+        self.assertIn('<span class="clock">1:50</span>', home)
+        self.assertIn('Condensed edition · 1:50', self.html)
+
     def test_varsity_reels_lead_and_hudl_games_are_public_links(self):
         self.assertEqual([frame['src'].split('/')[-1] for frame in self.page.frames[:3]],
-                         ['rHjhkBKq8cA', 'b8tn8E9kWqo', 'dawnHi-30D4'])
+                         ['0H-bRKCNFqk', 'b8tn8E9kWqo', 'dawnHi-30D4'])
         prefix = 'https://www.hudl.com/video/3/16427381/'
         reels = {url for url in self.page.links if url.startswith(prefix)}
         self.assertIn(prefix + '6b1f875aa7147e076a9b756e', reels)
