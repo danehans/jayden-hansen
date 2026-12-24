@@ -15,6 +15,7 @@ class Page(HTMLParser):
         super().__init__()
         self.images = []
         self.links = []
+        self.icons = []
         self.meta = {}
         self.figures = 0
         self.feed(html)
@@ -25,6 +26,8 @@ class Page(HTMLParser):
             self.images.append(attrs)
         elif tag == 'a':
             self.links.append(attrs.get('href', ''))
+        elif tag == 'link' and attrs.get('rel') in ('icon', 'apple-touch-icon'):
+            self.icons.append((attrs['rel'], attrs['href'], attrs.get('sizes')))
         elif tag == 'meta':
             self.meta[attrs.get('property', attrs.get('name'))] = attrs.get('content')
         elif tag == 'figure':
@@ -44,6 +47,17 @@ class SeasonPhotos(unittest.TestCase):
                     for route in ('', 'recruiting', 'seasons/2025', 'seasons/2026', 'seasons',
                                   'film', 'contact', 'reports')}
         cls.pages = {route: Page(html) for route, html in cls.html.items()}
+
+    def test_site_icons_are_available_on_every_page(self):
+        icons = [
+            ('icon', '/favicon.ico', '16x16 32x32 48x48'),
+            ('icon', '/favicon.svg', 'any'),
+            ('apple-touch-icon', '/apple-touch-icon.png', '180x180'),
+        ]
+        for path in self.output.rglob('*.html'):
+            self.assertEqual(Page(path.read_text()).icons, icons, str(path))
+        for _, href, _ in icons:
+            self.assertTrue((self.output / href.lstrip('/')).is_file(), href)
 
     def test_homepage_leads_with_throw_and_sophomore_identity(self):
         images = self.pages[''].images
