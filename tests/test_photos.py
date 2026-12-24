@@ -59,6 +59,26 @@ class SeasonPhotos(unittest.TestCase):
         for _, href, _ in icons:
             self.assertTrue((self.output / href.lstrip('/')).is_file(), href)
 
+    def test_social_links_in_footer_and_recruiting_contact(self):
+        accounts = {
+            'Instagram @jayden.hansen.2': 'https://www.instagram.com/jayden.hansen.2',
+            'X @JaydenHansen_': 'https://x.com/JaydenHansen_',
+            'YouTube @daneyonhansen': 'https://www.youtube.com/@daneyonhansen/videos',
+        }
+        for path in self.output.rglob('*.html'):
+            footer = path.read_text().partition('<footer')[2]
+            links = Page(footer).links
+            for label, url in accounts.items():
+                self.assertEqual(links.count(url), 1, str(path))
+                self.assertIn(f'aria-label="{label}"', footer, str(path))
+        contact = self.html['contact'].partition('</main>')[0]
+        self.assertLess(contact.index('mailto:'), contact.index('id="follow-jayden"'))
+        for label, url in accounts.items():
+            self.assertIn(url, Page(contact).links)
+            self.assertIn(label.split(' ')[1], contact)
+        self.assertIn(accounts['YouTube @daneyonhansen'],
+                      Page(self.html['film'].partition('</main>')[0]).links)
+
     def test_homepage_leads_with_throw_and_sophomore_identity(self):
         images = self.pages[''].images
         self.assertIn('varsity-2009', images[0]['src'])

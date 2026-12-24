@@ -471,6 +471,48 @@ footer .wrap {
 footer a {
   font-weight: 600;
 }
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.social-links a {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.social-links svg {
+  flex: none;
+}
+.social-links a:is(:focus-visible, :hover) {
+  color: #ff8178;
+}
+.prose .social-links {
+  container-type: inline-size;
+  gap: 8px 30px;
+}
+.prose .social-links a {
+  text-decoration: none;
+  font-size: 15px;
+}
+.prose .social-links strong {
+  display: block;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.prose .social-links a:is(:focus-visible, :hover) {
+  color: var(--red);
+  text-decoration: underline;
+}
+@container (max-width: 34rem) {
+  .prose .social-links a {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+}
 .note {
   background: #0e1c2a;
   color: #d5dee6;

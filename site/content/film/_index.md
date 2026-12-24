@@ -12,7 +12,6 @@ photo_alt = 'Jayden Hansen in white behind the Tesoro offensive line before a sn
 hudl = 'https://www.hudl.com/video/3/16427381/6b1f875aa7147e076a9b756e'
 hudl_length = '7:12'
 hudl_profile = 'https://www.hudl.com/profile/16427381/Jayden-Hansen/highlights'
-channel = 'https://www.youtube.com/@daneyonhansen'
 
 [[params.editions]]
 id = '0H-bRKCNFqk'

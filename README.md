@@ -56,7 +56,9 @@ The three 2025 freshman videos and seven youth reels remain in separate sections
 
 Edit the `editions`, `games` and Hudl fields in `site/content/film/_index.md`.
 The homepage and profile reuse these fields. Videos are curated manually.
-The channel is [Jayden Hansen Football Highlights](https://www.youtube.com/@daneyonhansen).
+Edit the Instagram, X and YouTube handles in the contact page’s
+`params.social` section in `site/content/contact/index.md`. Omit the leading
+`@`. The film room links directly to the [channel’s videos](https://www.youtube.com/@daneyonhansen/videos).
 
 To add a separate game-film entry:
 

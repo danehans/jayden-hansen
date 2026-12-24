@@ -1,0 +1,26 @@
+{{ $accounts := (site.GetPage "/contact").Params.social }}
+{{ $links := slice
+  (dict "name" "Instagram" "handle" $accounts.instagram "url" (printf "https://www.instagram.com/%s" $accounts.instagram))
+  (dict "name" "X" "handle" $accounts.x "url" (printf "https://x.com/%s" $accounts.x))
+  (dict "name" "YouTube" "handle" $accounts.youtube "url" (printf "https://www.youtube.com/@%s/videos" $accounts.youtube))
+}}
+<div class="social-links" role="group" aria-label="Follow Jayden">
+  {{ range $links }}
+    <a href="{{ .url }}" aria-label="{{ .name }} @{{ .handle }}" rel="noreferrer">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        {{ if eq .name "Instagram" }}
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="6"/>
+            <circle cx="12" cy="12" r="4.5"/>
+          </g>
+          <circle cx="18" cy="6" r="1.25"/>
+        {{ else if eq .name "X" }}
+          <path fill-rule="evenodd" d="M2 2h6.3l5.1 7.1L19.6 2H22l-7.5 8.6L22.7 22h-6.3l-5.5-7.7L4.2 22H1.8l8-9.2L2 2Zm3.3 1.7 12 16.6h2.1L7.4 3.7Z"/>
+        {{ else }}
+          <path fill-rule="evenodd" d="M12 4c-9.3 0-10 .6-10.6 2.8a29 29 0 0 0 0 10.4C2 19.4 2.7 20 12 20s10-.6 10.6-2.8a29 29 0 0 0 0-10.4C22 4.6 21.3 4 12 4Zm-2 4.5v7l6-3.5Z"/>
+        {{ end }}
+      </svg>
+      {{ if $.showHandles }}<span><strong>{{ .name }}</strong> @{{ .handle }}</span>{{ end }}
+    </a>
+  {{ end }}
+</div>

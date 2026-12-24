@@ -23,7 +23,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <a href="{{ site.Home.RelPermalink }}" class="word">Jayden Hansen &nbsp; / &nbsp; #17</a>
-      <a href="{{ $film.channel }}">YouTube ↗</a>
+      {{ partial "social-links.html" (dict "showHandles" false) }}
       <a href="{{ $film.hudl }}">Hudl ↗</a>
       <a href="{{ "reports/" | relURL }}">Reports</a>
       <a href="https://jayden-hansen-reports.danehans.workers.dev/login">Private reports ↗</a>

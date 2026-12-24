@@ -6,7 +6,12 @@ summary = 'Recruiting contacts and coaching references for Jayden Hansen, Tesoro
 eyebrow = 'Jayden Hansen · Tesoro Titans'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the varsity site and coaching contacts on 2026-12-16 and the two recruiting email addresses on 2026-12-17'
+reviewed_by = 'danehans approved the varsity site and coaching contacts on 2026-12-16, the two recruiting email addresses on 2026-12-17 and supplied the social links on 2026-12-23'
+
+[params.social]
+instagram = 'jayden.hansen.2'
+x = 'JaydenHansen_'
+youtube = 'daneyonhansen'
 
 [[params.contacts]]
 name = 'Jayden Hansen'
@@ -25,6 +30,10 @@ email = 'daneyonhansen@gmail.com'
 For references, contact [Jayden’s high school and private quarterback coaches](/recruiting/#coaching-contacts).
 
 Review his [player profile](/recruiting/), watch the [2026 varsity highlights](/film/#2026-varsity-highlights) or choose [game highlights by opponent](/film/#2026-game-highlights).
+
+## Follow Jayden
+
+{{< social-links >}}
 
 ## About this site
 
