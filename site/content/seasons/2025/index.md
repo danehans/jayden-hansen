@@ -6,7 +6,7 @@ layout = 'freshman-gallery'
 season = 2025
 team = 'Frosh team · #2'
 film_anchor = '2025-freshman-highlights'
-eyebrow = 'The first Tesoro chapter'
+eyebrow = 'Tesoro Titans · #2'
 audience = 'public'
 approved = true
 reviewed_by = 'danehans supplied these ten freshman photos and approved their use on 2026-08-30 and the season archive on 2026-12-16'
@@ -35,7 +35,7 @@ title = 'At the release'
 alt = 'Jayden Hansen throwing the football with a defender close by'
 [[params.photos]]
 number = 10
-title = 'Alongside his teammates'
+title = 'With teammates'
 alt = 'Jayden Hansen wearing number 2 standing beside Tesoro teammates on the field'
 [[params.photos]]
 number = 3
@@ -59,4 +59,4 @@ alt = 'Jayden Hansen in Tesoro’s light-colored uniform with his hands extended
 archive = true
 +++
 
-Jayden wore **#2 on Tesoro’s frosh team in 2025**. He now wears [#17 as a varsity quarterback](/seasons/2026/). These ten photographs come from his freshman year. Individual game dates and opponents have not been assigned to the photographs.
+I wore **#2** on Tesoro’s freshman team. The next year, I wore [#17 on varsity](/seasons/2026/).

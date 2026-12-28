@@ -19,7 +19,6 @@ location = 'Rancho Santa Margarita, CA'
 role = 'Tesoro High School varsity quarterback'
 photo = 1785
 photo_alt = 'Jayden Hansen wearing his navy Tesoro number 17 jersey on the field in 2026'
-goal = 'My goal is to earn the opportunity to compete and develop at the Division I level.'
 
 [[params.contacts]]
 name = 'Ernest “Ernie” Bucher'
@@ -36,30 +35,28 @@ name = 'Dan Selway'
 role = 'Private Quarterback Coach'
 email = 'dan.selway@gmail.com'
 +++
-## In my words
+Playing varsity quarterback as a sophomore taught me how to battle through adversity. I grew as a quarterback and a leader with every game.
 
-I’m Jayden Hansen, a Class of 2029 quarterback at Tesoro High School. I wore #2 on the [freshman team in 2025](/seasons/2025/). As a sophomore, I wear #17 and [play quarterback on varsity](/seasons/2026/).
-
-My goal is to earn the opportunity to compete and develop at the Division I level. I value being coachable, accountable, and consistent, and I’m committed to improving in the classroom and on the field.
+This offseason, I’m focused on improving my speed, quickness and pocket presence.
 
 ## 2026 varsity film
 
-Start with the [condensed highlights](/film/#2026-varsity-highlights), watch the [full edition](/film/#full-edition) or [extended cut](/film/#extended-cut), or choose a [game by opponent](/film/#2026-game-highlights). These reels show selected plays from my sophomore season.
+Watch [my condensed highlights](/film/#2026-varsity-highlights) or [choose a game by opponent](/film/#2026-game-highlights). For more plays, see the [full edition](/film/#full-edition) or [extended cut](/film/#extended-cut).
 
 ## Training and athletic background
 
 I’ll attend the [2026 Elite 11 QB Camp](https://www.elite11.com/) in Los Angeles.
 
-My development has included quarterback training with Dan Selway and Ryan Porter, participation in QB Summit, and off-season speed and agility training at The Athlete Performance Factory.
+I’ve trained with quarterback coaches Dan Selway and Ryan Porter. I’ve also attended QB Summit and worked on speed and agility at The Athlete Performance Factory.
 
-I also grew up playing club basketball and baseball. Those sports are part of my athletic background as I continue developing as a quarterback.
+Along with football, I grew up playing club basketball and baseball.
 
 ## Coaching Contacts
 
 {{< contact-list heading="coaching-contacts" >}}
 
-## Recruiting connections
+## Recruiting contact {#recruiting-connections}
 
-For recruiting inquiries, [email me or my dad, Daneyon](/contact/#recruiting-inquiries).
+[Email me or my dad, Daneyon](/contact/#recruiting-inquiries).
 
 Detailed evaluations, weekly coaching reports, and upcoming game plans remain private.

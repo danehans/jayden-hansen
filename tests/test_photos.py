@@ -194,10 +194,25 @@ class SeasonPhotos(unittest.TestCase):
             self.assertNotIn('SESSION_SECRET', html)
         self.assertIn('A separate username and password are required', self.html['reports'])
 
-    def test_recruiting_overview_has_approved_identity_and_aspirations(self):
+    def test_personal_copy_uses_first_person(self):
+        for route, text in {
+            '': 'my goal is to play quarterback at the Division I level',
+            'recruiting': 'I grew as a quarterback and a leader',
+            'contact': 'contact me or my dad, Daneyon',
+            'film': 'Watch my sophomore varsity highlights',
+            'seasons': 'I moved up to varsity and wore #17',
+            'seasons/2025': 'I wore <strong>#2</strong>',
+            'seasons/2026': 'I wore <strong>#17</strong>',
+        }.items():
+            self.assertIn(text, self.html[route], route)
+        self.assertNotIn('In my words', self.html['recruiting'])
+        self.assertIn('id="in-my-words"', self.html['recruiting'])
+        self.assertEqual(self.html[''].count('Division I level'), 1)
+
+    def test_recruiting_overview_has_approved_identity_and_training(self):
         html = self.html['recruiting']
         for text in ('Class of 2029', 'Graduation class', 'Throwing hand',
-                     '<dd>Right</dd>', 'earn the opportunity', 'Division I level',
+                     '<dd>Right</dd>', 'speed, quickness and pocket presence',
                      'Dan Selway', 'Ryan Porter', 'QB Summit',
                      'club basketball and baseball'):
             self.assertIn(text, html)

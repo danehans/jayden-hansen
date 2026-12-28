@@ -4,7 +4,7 @@
   (dict "name" "X" "handle" $accounts.x "url" (printf "https://x.com/%s" $accounts.x))
   (dict "name" "YouTube" "handle" $accounts.youtube "url" (printf "https://www.youtube.com/@%s/videos" $accounts.youtube))
 }}
-<div class="social-links" role="group" aria-label="Follow Jayden">
+<div class="social-links" role="group" aria-label="Social profiles">
   {{ range $links }}
     <a href="{{ .url }}" aria-label="{{ .name }} @{{ .handle }}" rel="noreferrer">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">

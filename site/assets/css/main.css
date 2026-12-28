@@ -1025,8 +1025,7 @@ dialog button {
 .site-header nav a {
   padding-block: 12px;
 }
-.eyebrow,
-.empty-label {
+.eyebrow {
   font:
     700 11px/1.5 Arial,
     sans-serif;

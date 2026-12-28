@@ -8,4 +8,4 @@ reviewed_by = 'danehans approved the varsity homepage, film, photos and player m
 photo = 2009
 photo_alt = 'Jayden Hansen in Tesoro’s white number 17 jersey just after releasing a pass in 2026'
 +++
-Jayden is a right-handed varsity quarterback at Tesoro High School in Rancho Santa Margarita, California.
+I’m a right-handed quarterback at Tesoro High School in Rancho Santa Margarita, California. I started on varsity as a sophomore, and my goal is to play quarterback at the Division I level.

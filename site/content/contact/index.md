@@ -1,6 +1,6 @@
 +++
 title = 'Recruiting contact'
-description = 'Email Jayden Hansen or his father, Daneyon, about recruiting. Jayden plays quarterback at Tesoro High School and graduates in 2029.'
+description = 'Tesoro High School · Quarterback #17 · Class of 2029'
 summary = 'Recruiting contacts and coaching references for Jayden Hansen, Tesoro High School quarterback, Class of 2029.'
 [params]
 eyebrow = 'Jayden Hansen · Tesoro Titans'
@@ -20,24 +20,26 @@ email = 'jaydenmateohansen@gmail.com'
 
 [[params.contacts]]
 name = 'Daneyon Hansen'
-role = 'Jayden’s father'
+role = 'Parent'
 email = 'daneyonhansen@gmail.com'
 +++
 ## Recruiting inquiries
 
+For recruiting inquiries, please contact me or my dad, Daneyon.
+
 {{< contact-list heading="recruiting-inquiries" >}}
 
-For references, contact [Jayden’s high school and private quarterback coaches](/recruiting/#coaching-contacts).
+For references, contact [my high school and private quarterback coaches](/recruiting/#coaching-contacts).
 
-Review his [player profile](/recruiting/), watch the [2026 varsity highlights](/film/#2026-varsity-highlights) or choose [game highlights by opponent](/film/#2026-game-highlights).
+[Recruiting profile](/recruiting/) · [2026 varsity highlights](/film/#2026-varsity-highlights) · [Highlights by opponent](/film/#2026-game-highlights)
 
-## Follow Jayden
+## Social profiles {#follow-jayden}
 
 {{< social-links >}}
 
 ## About this site
 
-Jayden Hansen is a Tesoro High School varsity quarterback and wears #17. His family manages this site independently of the school.
+The Hansen family manages this site independently of Tesoro High School.
 
 ## Publication standards
 

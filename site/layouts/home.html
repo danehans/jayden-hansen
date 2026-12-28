@@ -46,7 +46,6 @@
       <h2>Jayden Hansen</h2>
       {{ partial "measurements.html" $p }}
       {{ .Content }}
-      <p>“{{ $p.goal }}”</p>
       <ul id="seasons" class="archive">
         {{ range sort (site.GetPage "/seasons").Pages "Params.season" "desc" }}
           <li><b>{{ .Params.season }}</b> {{ .Params.team }} <a href="{{ .RelPermalink }}">Season →</a></li>

@@ -86,21 +86,19 @@ url = 'https://www.hudl.com/video/3/16427381/6b19e3d881707b50d80e2cb2'
 +++
 ## 2026 varsity highlights
 
-Jayden Hansen · #17 · Sophomore · Tesoro High School varsity quarterback
+Watch my sophomore varsity highlights or [choose an opponent](#2026-game-highlights) to see individual game highlights on Hudl.
 
 {{< varsity-reels >}}
 
-These are edited highlights. See Jayden’s [recruiting profile](/recruiting/) and [2026 photographs](/seasons/2026/).
+These reels show selected plays. [Recruiting profile](/recruiting/) · [2026 photos](/seasons/2026/)
 
 ## 2026 game highlights
-
-Choose an opponent to watch individual game highlights on Hudl.
 
 {{< game-highlights >}}
 
 ## 2025 freshman highlights
 
-Jayden wore **#2 on Tesoro’s frosh team in 2025**. Browse the [freshman photos](/seasons/2025/) alongside these reels.
+I wore **#2 on Tesoro’s freshman team in 2025**. [See my freshman photos](/seasons/2025/).
 
 ### Frosh 2025 Highlights
 
@@ -124,13 +122,13 @@ The extended highlight reel · 13:38
 
 ### 14U Pop Warner Highlights
 
-2024 season, as identified in Jayden’s NCSA profile · 2:14
+2024 season, as identified in my NCSA profile · 2:14
 
 {{< youtube id="1ll8VohsJt0" title="14U Pop Warner Highlights" >}}
 
 ### 13U Pop Warner Highlights
 
-2023 season, as identified in Jayden’s NCSA profile · 2:13
+2023 season, as identified in my NCSA profile · 2:13
 
 {{< youtube id="G1CWwR4m6bY" title="13U Pop Warner Highlights" >}}
 

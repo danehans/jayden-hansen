@@ -16,7 +16,10 @@
   <aside class="profile-sidebar" aria-label="Jayden’s portrait and player information">
     <figure class="profile-photo">
       {{ partial "photo.html" (dict "number" $p.photo "alt" $p.photo_alt "sizes" "(max-width: 760px) 90vw, 320px") }}
-      <figcaption><a href="{{ "seasons/2026/" | relURL }}">2026 varsity season · #{{ $p.jersey }} →</a></figcaption>
+      <figcaption>
+        <a href="{{ "seasons/2026/" | relURL }}">2026 varsity season · #{{ $p.jersey }} →</a><br>
+        <a href="{{ "seasons/2025/" | relURL }}">2025 freshman season · #2 →</a>
+      </figcaption>
     </figure>
     <dl class="profile-facts">
       <div><dt>School</dt><dd>{{ $p.school }}</dd></div>
@@ -24,6 +27,6 @@
       <div><dt>Graduation class</dt><dd>{{ $p.graduation_year }}</dd></div>
     </dl>
   </aside>
-  <div class="prose">{{ .Content }}</div>
+  <div class="prose" id="in-my-words">{{ .Content }}</div>
 </section>
 {{ end }}

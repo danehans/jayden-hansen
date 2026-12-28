@@ -12,7 +12,7 @@
   <p class="minor">{{ .Params.team }}</p>
   <div class="row"><h2 id="gallery">Season photographs</h2><a class="navout" href="{{ "seasons/2025/" | relURL }}">2025 freshman archive →</a></div>
   {{ partial "varsity-gallery.html" . }}
-  <p class="photo-credit">Photographs supplied by Jayden’s family. Please obtain permission before reusing them.</p>
+  <p class="photo-credit">The Hansen family supplied these photos. Please obtain permission before reusing them.</p>
 </section>
 {{ $entries := where (where site.RegularPages "Section" "in" (slice "reports" "film")) "Params.season" .Params.season }}
 {{ with $entries }}

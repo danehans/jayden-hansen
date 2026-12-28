@@ -8,4 +8,4 @@ audience = 'public'
 approved = true
 reviewed_by = 'danehans approved the season galleries and film on 2026-12-16'
 +++
-Jayden wore #2 on Tesoro’s freshman team in 2025. In 2026, he wore #17 and played quarterback on varsity as a sophomore.
+I wore #2 on Tesoro’s freshman team in 2025. As a sophomore in 2026, I moved up to varsity and wore #17.

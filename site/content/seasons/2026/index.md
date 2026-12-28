@@ -93,4 +93,4 @@ number = 1835
 title = 'Before the snap'
 alt = 'Jayden behind the offensive line with the stands in the background — 2026 varsity season'
 +++
-Jayden wore **#17** and played varsity quarterback at Tesoro High School as a sophomore. Explore the season in photographs or watch [highlights by opponent](/film/#2026-game-highlights).
+I wore **#17** as a sophomore playing varsity quarterback at Tesoro High School. Watch [my highlights by opponent](/film/#2026-game-highlights).
