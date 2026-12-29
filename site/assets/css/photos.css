@@ -19,6 +19,44 @@
   display: inline-block;
   margin-top: 6px;
 }
+.profile-layout .prose {
+  container-type: inline-size;
+}
+.training-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) 1fr;
+  gap: clamp(18px, 3vw, 32px);
+  align-items: center;
+  margin: 20px 0 24px;
+  break-inside: avoid;
+}
+.training-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.training-photo figcaption {
+  line-height: 1.65;
+  text-wrap: balance;
+}
+@container (max-width: 28rem) {
+  .training-photo {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+@media print {
+  .training-photo {
+    margin: 0 0 10px;
+    display: block;
+  }
+  .training-photo img {
+    display: none;
+  }
+  .training-photo figcaption {
+    line-height: inherit;
+  }
+}
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

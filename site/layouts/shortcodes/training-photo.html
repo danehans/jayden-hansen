@@ -1,0 +1,7 @@
+{{ $path := printf "photos/%s" (.Get "src") }}
+{{ $source := resources.Get $path }}
+{{ if not $source }}{{ errorf "Missing training photo: %s" $path }}{{ end }}
+<figure class="training-photo">
+  {{ partial "photo.html" (dict "source" $source "alt" (.Get "alt") "sizes" "auto, (max-width: 500px) 90vw, (min-width: 761px) and (max-width: 950px) 45vw, 280px") }}
+  <figcaption>{{ .Page.RenderString (trim .Inner " \n") }}</figcaption>
+</figure>

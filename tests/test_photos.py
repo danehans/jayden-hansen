@@ -130,6 +130,20 @@ class SeasonPhotos(unittest.TestCase):
                 self.assertTrue(any(f'varsity-{number}_' in link
                                     for link in self.pages[route].links))
 
+    def test_elite_11_photo_illustrates_the_challenge_win_only(self):
+        html = self.html['recruiting']
+        training = html.split('id="training-and-athletic-background"')[1].split('id="coaching-contacts"')[0]
+        figure = training.split('<figure class="training-photo">')[1].split('</figure>')[0]
+        photo, = Page(figure).images
+        self.assertIn('elite-11-rail-shot', photo['src'])
+        self.assertIn('Jayden Hansen', photo['alt'])
+        self.assertIn('invitation-only', figure)
+        self.assertIn('https://www.elite11.com/', Page(figure).links)
+        self.assertIn('I won the <strong>Rail Shot Challenge</strong>', figure)
+        for route, page in self.pages.items():
+            camp = [image for image in page.images if 'elite-11-rail-shot' in image['src']]
+            self.assertEqual(len(camp), int(route == 'recruiting'), route)
+
     def test_gallery_contains_all_ten_distinct_photos(self):
         page = self.pages['seasons/2025']
         self.assertEqual(page.figures, 10)
@@ -156,6 +170,8 @@ class SeasonPhotos(unittest.TestCase):
                 if freshman:
                     self.assertGreater(int(image['height']), width)
                     self.assertLessEqual(width, 717)
+                elif 'elite-11-rail-shot' in image['src']:
+                    self.assertEqual((width, int(image['height'])), (720, 576))
                 else:
                     self.assertIn((width, int(image['height'])), ((720, 1280), (1280, 720)))
                 if route or image is not page.images[0]:
@@ -190,7 +206,9 @@ class SeasonPhotos(unittest.TestCase):
         self.assertFalse(list((ROOT / 'site/assets/photos/2025').glob('*.jpg')))
         current = list((ROOT / 'site/assets/photos/2026').glob('*.webp'))
         self.assertEqual(len(current), 16)
-        for path in originals + current + list((self.output / 'photos').rglob('*.webp')):
+        training = list((ROOT / 'site/assets/photos/2026/training').glob('*.webp'))
+        self.assertEqual(len(training), 1)
+        for path in originals + current + training + list((self.output / 'photos').rglob('*.webp')):
             data = path.read_bytes()
             self.assertEqual(data[:4], b'RIFF')
             self.assertEqual(data[8:12], b'WEBP')

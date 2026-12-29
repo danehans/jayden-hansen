@@ -1,4 +1,5 @@
-{{ $source := partial "photo-source.html" .number }}
+{{ $source := .source }}
+{{ if not $source }}{{ $source = partial "photo-source.html" .number }}{{ end }}
 {{ $full := $source.Resize (printf "%dx webp q85" $source.Width) }}
 {{ $small := $source.Resize "360x webp q85" }}
 {{ $medium := $source.Resize "540x webp q85" }}

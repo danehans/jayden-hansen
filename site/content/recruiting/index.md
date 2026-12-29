@@ -45,7 +45,9 @@ Watch [my condensed highlights](/film/#2026-varsity-highlights) or [choose a gam
 
 ## Training and athletic background
 
+{{< training-photo src="2026/training/elite-11-rail-shot.webp" alt="A coach congratulates Jayden Hansen in front of the other quarterbacks at the 2026 Elite 11 QB Camp in Los Angeles." >}}
 I attended the invitation-only [2026 Elite 11 QB Camp](https://www.elite11.com/) in Los Angeles, where I won the **Rail Shot Challenge**.
+{{< /training-photo >}}
 
 I’ve trained with quarterback coaches Dan Selway and Ryan Porter. I’ve also attended QB Summit and worked on speed and agility at The Athlete Performance Factory.
 
