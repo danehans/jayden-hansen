@@ -507,6 +507,34 @@ footer a {
   color: var(--red);
   text-decoration: underline;
 }
+.x-feed-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  font-size: 15px;
+}
+.x-feed button {
+  cursor: pointer;
+  border: 0;
+  font-family: inherit;
+  padding: 12px 20px;
+}
+.x-feed button:disabled {
+  background: var(--muted);
+  cursor: wait;
+}
+.x-feed [hidden] {
+  display: none;
+}
+.x-feed [role="status"]:not(:empty) {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+#x-timeline {
+  margin-top: 18px;
+}
 @container (max-width: 34rem) {
   .prose .social-links a {
     flex-basis: 100%;

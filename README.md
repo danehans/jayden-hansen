@@ -60,6 +60,10 @@ Edit the Instagram, X and YouTube handles in the contact page’s
 `params.social` section in `site/content/contact/index.md`. Omit the leading
 `@`. The film room links directly to the [channel’s videos](https://www.youtube.com/@daneyonhansen/videos).
 
+The Contact page uses the same X handle for the direct profile link and the
+timeline. Only “Show posts” loads the X widget. The link remains available if
+X is blocked, rate limited or slow. Test both paths in a signed-out browser.
+
 To add a separate game-film entry:
 
 ```sh
@@ -132,7 +136,7 @@ The Pages workflow validates pull requests and deploys `main` using GitHub's sho
 - Run all checks when editing templates or metadata. Tests include private-draft, private-marker, symlink, video, and unapproved-content rejection.
 - Do not bypass failed checks to publish. Fix the content or make an explicitly reviewed policy change.
 - Revert a bad public commit and redeploy for rollback. Removing a file does not erase it from public Git history.
-- The site contains no analytics script or form backend. External video services have their own privacy practices.
+- The site contains no analytics script or form backend. X and external video services have their own privacy practices.
 - No blanket license to player photos, film, or written content is granted by making this repository public.
 
 Follow `AGENTS.md` for publication and Git conventions.

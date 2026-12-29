@@ -6,7 +6,7 @@ summary = 'Recruiting contacts and coaching references for Jayden Hansen, Tesoro
 eyebrow = 'Jayden Hansen · Tesoro Titans'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the varsity site and coaching contacts on 2026-12-16, the two recruiting email addresses on 2026-12-17 and supplied the social links on 2026-12-23'
+reviewed_by = 'danehans approved the varsity site and coaching contacts on 2026-12-16, the recruiting email addresses on 2026-12-17 and publication of the updated copy, social links and X feed on 2026-12-29'
 
 [params.social]
 instagram = 'jayden.hansen.2'
@@ -37,6 +37,10 @@ For references, contact [my high school and private quarterback coaches](/recrui
 
 {{< social-links >}}
 
+## Latest from X
+
+{{< x-feed >}}
+
 ## About this site
 
 The Hansen family manages this site independently of Tesoro High School.
@@ -47,4 +51,4 @@ The Hansen family manages this site independently of Tesoro High School.
 - Public film must be approved for sharing. Scouting footage and internal coaching assessments stay private.
 - Corrections to published facts will be acknowledged in the affected entry.
 
-This site does not collect form submissions or use advertising analytics. External video services may apply their own privacy practices when their content is loaded.
+This site does not collect form submissions or use advertising analytics. X posts load only when you select “Show posts.” X and video providers apply their own privacy practices when you load their content.

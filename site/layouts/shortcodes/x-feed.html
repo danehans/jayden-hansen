@@ -1,0 +1,11 @@
+{{ $handle := .Page.Params.social.x }}
+<div class="x-feed" data-handle="{{ $handle }}">
+  <div class="x-feed-actions">
+    <button type="button" class="btn" hidden aria-controls="x-timeline" aria-expanded="false">Show posts</button>
+    <a href="https://x.com/{{ $handle }}" rel="noreferrer">View @{{ $handle }} on X ↗</a>
+  </div>
+  <div role="status"></div>
+  <div id="x-timeline" hidden></div>
+</div>
+{{ $script := resources.Get "js/x-feed.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>

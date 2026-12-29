@@ -79,6 +79,25 @@ class SeasonPhotos(unittest.TestCase):
         self.assertIn(accounts['YouTube @daneyonhansen'],
                       Page(self.html['film'].partition('</main>')[0]).links)
 
+    def test_x_timeline_is_optional_and_only_on_contact(self):
+        for path in self.output.rglob('*.html'):
+            html = path.read_text()
+            self.assertNotIn('platform.twitter.com', html, str(path))
+            self.assertNotIn('syndication.twitter.com', html, str(path))
+            if path != self.output / 'contact/index.html':
+                self.assertNotIn('/js/x-feed.', html, str(path))
+                self.assertNotIn('id="x-timeline"', html, str(path))
+        contact = self.html['contact']
+        self.assertLess(contact.index('id="follow-jayden"'), contact.index('id="latest-from-x"'))
+        section = contact.split('id="latest-from-x"')[1].split('id="about-this-site"')[0]
+        self.assertIn('data-handle="JaydenHansen_"', section)
+        self.assertIn('https://x.com/JaydenHansen_', Page(section).links)
+        self.assertIn('hidden aria-controls="x-timeline" aria-expanded="false"', section)
+        self.assertIn('role="status"', section)
+        self.assertIn('id="x-timeline" hidden', section)
+        self.assertIn('/js/x-feed.', section)
+        self.assertNotIn('<iframe', section)
+
     def test_homepage_leads_with_throw_and_sophomore_identity(self):
         images = self.pages[''].images
         self.assertIn('varsity-2009', images[0]['src'])
