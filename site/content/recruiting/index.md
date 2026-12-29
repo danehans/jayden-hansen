@@ -49,7 +49,7 @@ Watch [my condensed highlights](/film/#2026-varsity-highlights) or [choose a gam
 I attended the invitation-only [2026 Elite 11 QB Camp](https://www.elite11.com/) in Los Angeles, where I won the **Rail Shot Challenge**.
 {{< /training-photo >}}
 
-I’ve trained with quarterback coaches Dan Selway and Ryan Porter. I’ve also attended QB Summit and worked on speed and agility at The Athlete Performance Factory.
+I’ve trained with quarterback coaches Dan Selway and Ryan Porter. I’ve also attended [Jordan Palmer’s QB Summit](https://qbsummit.com/) and worked on speed and agility at The Athlete Performance Factory.
 
 Along with football, I grew up playing club basketball and baseball.
 

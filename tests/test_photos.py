@@ -250,7 +250,7 @@ class SeasonPhotos(unittest.TestCase):
         html = self.html['recruiting']
         for text in ('Class of 2029', 'Graduation class', 'Throwing hand',
                      '<dd>Right</dd>', 'speed, quickness and pocket presence',
-                     'Dan Selway', 'Ryan Porter', 'QB Summit',
+                     'Dan Selway', 'Ryan Porter', '<a href="https://qbsummit.com/">Jordan Palmer’s QB Summit</a>',
                      'club basketball and baseball'):
             self.assertIn(text, html)
         self.assertNotIn('Training participation is shared', html)
