@@ -2,6 +2,7 @@
 import struct
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -79,24 +80,43 @@ class SeasonPhotos(unittest.TestCase):
         self.assertIn(accounts['YouTube @daneyonhansen'],
                       Page(self.html['film'].partition('</main>')[0]).links)
 
-    def test_x_timeline_is_optional_and_only_on_contact(self):
+    def test_featured_x_posts_are_optional_and_only_on_contact(self):
         for path in self.output.rglob('*.html'):
             html = path.read_text()
             self.assertNotIn('platform.twitter.com', html, str(path))
             self.assertNotIn('syndication.twitter.com', html, str(path))
             if path != self.output / 'contact/index.html':
                 self.assertNotIn('/js/x-feed.', html, str(path))
-                self.assertNotIn('id="x-timeline"', html, str(path))
+                self.assertNotIn('data-post-id=', html, str(path))
         contact = self.html['contact']
         self.assertLess(contact.index('id="follow-jayden"'), contact.index('id="latest-from-x"'))
         section = contact.split('id="latest-from-x"')[1].split('id="about-this-site"')[0]
-        self.assertIn('data-handle="JaydenHansen_"', section)
         self.assertIn('https://x.com/JaydenHansen_', Page(section).links)
-        self.assertIn('hidden aria-controls="x-timeline" aria-expanded="false"', section)
+        self.assertIn('hidden aria-expanded="false"', section)
         self.assertIn('role="status"', section)
-        self.assertIn('id="x-timeline" hidden', section)
+        self.assertNotIn('x-timeline', section)
         self.assertIn('/js/x-feed.', section)
         self.assertNotIn('<iframe', section)
+
+    def test_featured_x_posts_have_direct_and_local_fallbacks(self):
+        front = (ROOT / 'site/content/contact/index.md').read_text().split('+++')[1]
+        params = tomllib.loads(front)['params']
+        posts = params['x_posts']
+        self.assertTrue(posts)
+        self.assertEqual(len({post['id'] for post in posts}), len(posts))
+        html = self.html['contact'].split('id="latest-from-x"')[1].split('id="about-this-site"')[0]
+        self.assertIn('Featured on X', html)
+        articles = html.split('<article>')[1:]
+        self.assertEqual(len(articles), len(posts))
+        for post, article in zip(posts, articles):
+            post_id = post['id']
+            self.assertRegex(post_id, r'^[0-9]{1,20}$')
+            self.assertIn(f'id="post-{post_id}" data-post-id="{post_id}" hidden', article)
+            self.assertIn(f'datetime="{post["date"]}"', article)
+            links = Page(article.split('</article>')[0]).links
+            self.assertIn(f'https://x.com/{params["social"]["x"]}/status/{post_id}', links)
+            self.assertRegex(post['link'], r'^/[^/]')
+            self.assertIn(post['link'], links)
 
     def test_homepage_leads_with_throw_and_sophomore_identity(self):
         images = self.pages[''].images

@@ -1,11 +1,21 @@
 {{ $handle := .Page.Params.social.x }}
-<div class="x-feed" data-handle="{{ $handle }}">
+<div class="x-feed">
   <div class="x-feed-actions">
-    <button type="button" class="btn" hidden aria-controls="x-timeline" aria-expanded="false">Show posts</button>
-    <a href="https://x.com/{{ $handle }}" rel="noreferrer">View @{{ $handle }} on X ↗</a>
+    <button type="button" class="btn" hidden aria-expanded="false">Show posts</button>
+    <a href="https://x.com/{{ $handle }}" rel="noreferrer">All posts by @{{ $handle }} ↗</a>
   </div>
   <div role="status"></div>
-  <div id="x-timeline" hidden></div>
+  <div class="x-posts">
+    {{ range .Page.Params.x_posts }}
+      {{ if not (findRE "^[0-9]{1,20}$" .id) }}{{ errorf "Invalid X post ID: %s" .id }}{{ end }}
+      <article>
+        <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
+        <h3><a href="https://x.com/{{ $handle }}/status/{{ .id }}" rel="noreferrer">{{ .title }} ↗</a></h3>
+        <a href="{{ .link | relURL }}">{{ .label }} →</a>
+        <div id="post-{{ .id }}" data-post-id="{{ .id }}" hidden></div>
+      </article>
+    {{ end }}
+  </div>
 </div>
 {{ $script := resources.Get "js/x-feed.js" | minify | fingerprint }}
 <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>

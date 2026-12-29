@@ -6,12 +6,26 @@ summary = 'Recruiting contacts and coaching references for Jayden Hansen, Tesoro
 eyebrow = 'Jayden Hansen · Tesoro Titans'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the varsity site and coaching contacts on 2026-12-16, the recruiting email addresses on 2026-12-17 and publication of the updated copy, social links and X feed on 2026-12-29'
+reviewed_by = 'danehans approved the varsity site and coaching contacts on 2026-12-16, the recruiting email addresses on 2026-12-17 and the updated copy, social links and featured Elite 11 and varsity highlights posts on 2026-12-29'
 
 [params.social]
 instagram = 'jayden.hansen.2'
 x = 'JaydenHansen_'
 youtube = 'daneyonhansen'
+
+[[params.x_posts]]
+id = '2137409282945827068'
+date = '2026-12-27'
+title = 'Elite 11 Rail Shot Challenge'
+link = '/recruiting/#training-and-athletic-background'
+label = 'See the camp photo'
+
+[[params.x_posts]]
+id = '2134165820301516968'
+date = '2026-12-18'
+title = '2026 varsity highlights'
+link = '/film/#2026-varsity-highlights'
+label = 'Watch the highlights'
 
 [[params.contacts]]
 name = 'Jayden Hansen'
@@ -37,7 +51,7 @@ For references, contact [my high school and private quarterback coaches](/recrui
 
 {{< social-links >}}
 
-## Latest from X
+## Featured on X {#latest-from-x}
 
 {{< x-feed >}}
 
@@ -51,4 +65,4 @@ The Hansen family manages this site independently of Tesoro High School.
 - Public film must be approved for sharing. Scouting footage and internal coaching assessments stay private.
 - Corrections to published facts will be acknowledged in the affected entry.
 
-This site does not collect form submissions or use advertising analytics. X posts load only when you select “Show posts.” X and video providers apply their own privacy practices when you load their content.
+This site does not collect form submissions or use advertising analytics. Embedded posts connect to X only when you select “Show posts.” X and video providers apply their own privacy practices when you load their content.

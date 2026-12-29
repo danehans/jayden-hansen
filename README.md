@@ -60,9 +60,17 @@ Edit the Instagram, X and YouTube handles in the contact page’s
 `params.social` section in `site/content/contact/index.md`. Omit the leading
 `@`. The film room links directly to the [channel’s videos](https://www.youtube.com/@daneyonhansen/videos).
 
-The Contact page uses the same X handle for the direct profile link and the
-timeline. Only “Show posts” loads the X widget. The link remains available if
-X is blocked, rate limited or slow. Test both paths in a signed-out browser.
+The Contact page features selected public posts. Its profile link leads to
+all posts. The former profile timeline could return HTTP 429 even when
+individual posts loaded. “Show posts” requests each embed separately.
+The post titles and links to the site's photos or film work without JavaScript.
+
+To change the selection, edit `[[params.x_posts]]` in
+`site/content/contact/index.md`, newest first. Verify the author and public
+post before adding its numeric ID as a quoted string, the local publication
+date, a short title and an on-site link with a label. Remove withdrawn posts.
+After `make build`, check the Contact page signed out with X both available
+and blocked. Each post should work independently.
 
 To add a separate game-film entry:
 
