@@ -6,7 +6,7 @@ layout = 'profile'
 eyebrow = 'Recruiting profile'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the profile and NCSA link on 2026-08-30, confirmed the varsity update, height, weight, planned Elite 11 attendance and coaching contacts on 2026-12-16, and approved direct recruiting email on 2026-12-17'
+reviewed_by = 'danehans approved the profile and NCSA link on 2026-08-30, confirmed the varsity update, height, weight and coaching contacts on 2026-12-16, approved direct recruiting email on 2026-12-17 and confirmed attendance at the invitation-only Elite 11 QB Camp and the Rail Shot Challenge win on 2026-12-29'
 ncsa_url = 'https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133'
 graduation_year = 2029
 throwing_hand = 'Right'
@@ -45,7 +45,7 @@ Watch [my condensed highlights](/film/#2026-varsity-highlights) or [choose a gam
 
 ## Training and athletic background
 
-I’ll attend the [2026 Elite 11 QB Camp](https://www.elite11.com/) in Los Angeles.
+I attended the invitation-only [2026 Elite 11 QB Camp](https://www.elite11.com/) in Los Angeles, where I won the **Rail Shot Challenge**.
 
 I’ve trained with quarterback coaches Dan Selway and Ryan Porter. I’ve also attended QB Summit and worked on speed and agility at The Athlete Performance Factory.
 
