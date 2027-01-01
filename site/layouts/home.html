@@ -11,7 +11,7 @@
       <p class="headline">{{ $p.role }}</p>
       <p class="sub">{{ $p.grade }} &nbsp;·&nbsp; 2026 season &nbsp;·&nbsp; {{ $p.location }}</p>
       <div class="actions">
-        <a class="btn" href="{{ "film/#2026-varsity-highlights" | relURL }}"><span class="triangle"></span>2026 highlights <span class="clock">{{ $first.length }}</span></a>
+        <a class="btn" href="{{ $film.hudl }}"><span class="triangle"></span>2026 highlights <span class="clock">Hudl · {{ $film.hudl_length }}</span></a>
         <a href="{{ "recruiting/" | relURL }}">Recruiting profile &nbsp;→</a>
       </div>
     </div>
@@ -22,7 +22,10 @@
   <p class="minor">2026 &nbsp; / &nbsp; Varsity football</p>
   <div class="row">
     <h2>Season highlights</h2>
-    <a class="navout" href="{{ $film.hudl }}">Watch on Hudl &nbsp;·&nbsp; {{ $film.hudl_length }} &nbsp; ↗</a>
+    <p class="hudl-profile">
+      <a class="navout" href="{{ $film.hudl_profile }}" aria-describedby="hudl-access">Hudl profile ↗</a>
+      <span id="hudl-access">May require sign-in</span>
+    </p>
   </div>
   <div class="film">
     <a class="still" href="https://youtu.be/{{ $first.id }}">

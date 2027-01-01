@@ -203,6 +203,7 @@ footer .wrap,
   border-bottom: 6px solid transparent;
 }
 .clock {
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   padding-left: 12px;
   border-left: 1px solid #f08e88;
@@ -247,6 +248,14 @@ footer .wrap,
 }
 .navout {
   display: inline-block;
+}
+.hudl-profile {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 13px;
 }
 .film {
   display: grid;
@@ -653,8 +662,12 @@ dialog button {
   .site-header .wrap {
     min-height: 64px;
   }
+  /* A single column avoids WebKit collapsing the image frames in an auto-sized grid. */
   .hero .wrap,
-  .film,
+  .film {
+    display: flex;
+    flex-direction: column;
+  }
   .bio .wrap {
     grid-template-columns: 1fr;
   }
@@ -679,7 +692,8 @@ dialog button {
     font-size: 19px;
   }
   .hero figure {
-    min-height: 0;
+    width: 100%;
+    min-height: 260px;
     aspect-ratio: 1.13;
   }
   .hero img {
@@ -701,7 +715,8 @@ dialog button {
     margin-top: 23px;
   }
   .still {
-    min-height: 0;
+    width: 100%;
+    min-height: 180px;
     aspect-ratio: 16/10;
   }
   .play {

@@ -78,10 +78,19 @@ class FilmRoom(unittest.TestCase):
             self.assertIn(f'#{anchor}', self.page.links)
             self.assertIn(f'id="{anchor}"', self.html)
 
-    def test_homepage_features_condensed_reel_and_runtime(self):
+    def test_homepage_leads_with_hudl_film_and_links_to_profile_separately(self):
+        home = (Path(self.temp.name) / 'index.html').read_text()
+        hero = home.split('<section class="hero">', 1)[1].split('</section>', 1)[0]
+        self.assertIn('href="https://www.hudl.com/video/3/16427381/6b1f875aa7147e076a9b756e"', hero)
+        self.assertIn('<span class="clock">Hudl · 7:12</span>', hero)
+        season = home.split('id="film">', 1)[1].split('</section>', 1)[0]
+        self.assertIn('href="https://www.hudl.com/profile/16427381"', season)
+        self.assertIn('May require sign-in', season)
+
+    def test_homepage_keeps_condensed_youtube_reel_and_runtime(self):
         home = (Path(self.temp.name) / 'index.html').read_text()
         self.assertIn('href="https://youtu.be/0H-bRKCNFqk"', home)
-        self.assertIn('<span class="clock">1:50</span>', home)
+        self.assertIn('YouTube &nbsp; / &nbsp; 1:50', home)
         self.assertIn('Condensed edition · 1:50', self.html)
 
     def test_varsity_reels_lead_and_hudl_games_are_public_links(self):
@@ -91,8 +100,7 @@ class FilmRoom(unittest.TestCase):
         reels = {url for url in self.page.links if url.startswith(prefix)}
         self.assertIn(prefix + '6b1f875aa7147e076a9b756e', reels)
         self.assertEqual(len(reels), 11)
-        self.assertIn('https://www.hudl.com/profile/16427381/Jayden-Hansen/highlights',
-                      self.page.links)
+        self.assertIn('https://www.hudl.com/profile/16427381', self.page.links)
         self.assertNotIn('app.hudl.com', self.html)
         for opponent in ('El Toro', 'Dana Hills', 'El Modena', 'Charter Oak',
                          'Redlands East Valley', 'Aliso Niguel', 'Newport Harbor',

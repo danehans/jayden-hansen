@@ -281,8 +281,9 @@ class SeasonPhotos(unittest.TestCase):
             self.assertEqual(meta['og:description'], meta['twitter:description'])
 
     def test_recruiting_page_links_to_existing_reels_without_duplicate_embeds(self):
-        for route in ('', 'recruiting', 'contact', 'seasons/2026'):
+        for route in ('recruiting', 'contact', 'seasons/2026'):
             self.assertIn('/film/#2026-varsity-highlights', self.pages[route].links)
+        for route in ('', 'recruiting', 'contact', 'seasons/2026'):
             self.assertNotIn('/film/#2025-freshman-highlights', self.pages[route].links)
         self.assertIn('/film/#extended-cut', self.pages['recruiting'].links)
         self.assertIn('/film/#full-edition', self.pages['recruiting'].links)
