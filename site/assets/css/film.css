@@ -72,3 +72,177 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Featured film */
+#film {
+  padding-block: clamp(38px, 4vw, 60px);
+}
+.reels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 2.6vw, 40px);
+  margin: 30px 0 24px;
+}
+.reel {
+  display: block;
+  min-width: 0;
+}
+.shot {
+  display: block;
+  position: relative;
+  background: var(--navy);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--paper);
+  color: var(--navy);
+  border-radius: 50%;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+.play .triangle {
+  border-width: 6px 0 6px 10px;
+  margin-left: 4px;
+}
+.reel:is(:hover, :focus-visible) .play {
+  color: white;
+  background: var(--red);
+}
+.reel .desc {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 4px;
+}
+.reel .desc b {
+  font: 400 clamp(24px, 2.2vw, 34px)/1.16 Georgia, serif;
+  letter-spacing: -0.04em;
+}
+.reel .time {
+  color: var(--red);
+  font-size: 14px;
+}
+.reel small {
+  font-size: 15px;
+  color: var(--muted);
+}
+.more-film {
+  border-block: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 18px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.more-film span {
+  color: var(--red);
+  margin-left: 8px;
+}
+
+/* Elite 11 player and timestamp links */
+.camp-viewer {
+  width: min(920px, 94vw);
+  max-height: 93dvh;
+  overflow: auto;
+  background: var(--navy);
+}
+.camp-viewer form {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.camp-viewer h2 {
+  font-size: clamp(24px, 3vw, 35px);
+}
+.camp-viewer button {
+  min-width: 40px;
+  min-height: 40px;
+  font: 24px/1 Arial, sans-serif;
+}
+.camp-viewer .video-frame {
+  display: block;
+  max-height: 58vh;
+  background: #060d15;
+}
+.camp-viewer p {
+  font-size: 13px;
+  color: #cad4df;
+  padding: 0 20px 18px;
+}
+.camp-viewer p a {
+  white-space: nowrap;
+  text-decoration: underline;
+}
+.camp-player figure {
+  margin-bottom: 10px;
+}
+.drills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+.drills a {
+  padding-block: 10px;
+}
+.drills b {
+  color: var(--red);
+  margin-right: 4px;
+}
+.camp-viewer .drills {
+  margin: 8px 20px;
+}
+.camp-viewer .drills b {
+  color: #ff9791;
+}
+@media (max-width: 760px) {
+  .reels {
+    display: block;
+    margin: 22px 0;
+  }
+  .reel + .reel {
+    margin-top: 26px;
+  }
+  .reel small {
+    font-size: 14px;
+  }
+  .reel .desc {
+    margin-top: 12px;
+  }
+  .more-film {
+    display: block;
+    padding: 0;
+  }
+  .more-film a {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 13px;
+  }
+  .more-film a + a {
+    border-top: 1px solid var(--line);
+  }
+  .play {
+    width: 36px;
+    height: 36px;
+    top: 12px;
+    left: 12px;
+  }
+}

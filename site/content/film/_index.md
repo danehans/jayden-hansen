@@ -1,17 +1,32 @@
 +++
 title = 'Film room'
-description = 'Jayden Hansen’s 2026 varsity highlights, game reels by opponent, 2025 freshman highlights and youth football archive.'
+description = 'Jayden Hansen’s 2026 varsity highlights, Elite 11 Los Angeles reps, game reels by opponent, 2025 freshman highlights and youth football archive.'
 layout = 'film-room'
 [params]
 eyebrow = 'Jayden Hansen · Tesoro QB #17'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the 2026 YouTube editions, Hudl highlights and game links on 2026-12-16'
+reviewed_by = 'danehans approved the 2026 YouTube editions, Hudl highlights and game links on 2026-12-16. On 2027-01-01, danehans approved the Elite 11 camp film and thumbnail.'
 photo = 1835
 photo_alt = 'Jayden Hansen in white behind the Tesoro offensive line before a snap in 2026'
 hudl = 'https://www.hudl.com/video/3/16427381/6b1f875aa7147e076a9b756e'
 hudl_length = '7:12'
 hudl_profile = 'https://www.hudl.com/profile/16427381'
+
+[params.camp]
+id = 'YNFlk-Kuc30'
+title = 'Jayden Hansen | 2029 QB | Elite 11 Los Angeles 2026 | Tesoro High School'
+label = 'Elite 11 QB Academy'
+length = '3:06'
+event = 'Los Angeles · December 19, 2026'
+poster = 'photos/2026/training/elite-11-throw.webp'
+alt = 'Jayden Hansen wearing #088 and throwing on the move at the 2026 Elite 11 QB Academy in Los Angeles.'
+chapters = [
+  {start = 42, label = 'Drop and reset'},
+  {start = 90, label = 'Routes with receivers'},
+  {start = 135, label = 'Throws on the move'},
+  {start = 159, label = 'Changing direction'}
+]
 
 [[params.editions]]
 id = '0H-bRKCNFqk'
@@ -91,6 +106,12 @@ Watch my sophomore varsity highlights or [choose an opponent](#2026-game-highlig
 {{< varsity-reels >}}
 
 These reels show selected plays. [Recruiting profile](/recruiting/) · [2026 photos](/seasons/2026/)
+
+## Elite 11 QB Academy {#elite-11}
+
+I wore **#088** at the Los Angeles camp on December 19, 2026. Film by SkillShow.
+
+{{< camp-film >}}
 
 ## 2026 game highlights
 

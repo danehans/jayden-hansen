@@ -1,0 +1,22 @@
+{{ $camp := .camp }}
+{{ if .modal }}
+<dialog class="camp-viewer" aria-labelledby="camp-title">
+  <form method="dialog">
+    <h2 id="camp-title">{{ $camp.label }}</h2>
+    <button aria-label="Close video" autofocus>×</button>
+  </form>
+{{ end }}
+  <section class="camp-player" aria-label="Elite 11 film" data-video-id="{{ $camp.id }}" data-title="{{ $camp.title }}">
+    {{ if not .modal }}{{ partial "youtube.html" $camp }}{{ end }}
+    <nav class="drills" aria-label="Jump to a drill">
+      {{ range $camp.chapters }}
+        <a href="https://www.youtube.com/watch?v={{ $camp.id }}&amp;t={{ .start }}s" data-start="{{ .start }}"><b>{{ printf "%d:%02d" (div .start 60) (mod .start 60) }}</b> {{ .label }}</a>
+      {{ end }}
+    </nav>
+    {{ if .modal }}
+      <p>I wore #088 at camp. &nbsp;·&nbsp; Film by SkillShow &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v={{ $camp.id }}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+    {{ end }}
+  </section>
+{{ if .modal }}</dialog>{{ end }}
+{{ $script := resources.Get "js/camp.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>

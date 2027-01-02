@@ -157,6 +157,7 @@ class SeasonPhotos(unittest.TestCase):
         photo, = Page(figure).images
         self.assertIn('elite-11-rail-shot', photo['src'])
         self.assertIn('Jayden Hansen', photo['alt'])
+        self.assertIn('/film/#elite-11', Page(figure).links)
         self.assertIn('invitation-only', figure)
         self.assertIn('https://www.elite11.com/', Page(figure).links)
         self.assertIn('I won the <strong>Rail Shot Challenge</strong>', figure)
@@ -227,7 +228,8 @@ class SeasonPhotos(unittest.TestCase):
         current = list((ROOT / 'site/assets/photos/2026').glob('*.webp'))
         self.assertEqual(len(current), 16)
         training = list((ROOT / 'site/assets/photos/2026/training').glob('*.webp'))
-        self.assertEqual(len(training), 1)
+        self.assertEqual({p.name for p in training},
+                         {'elite-11-rail-shot.webp', 'elite-11-throw.webp'})
         for path in originals + current + training + list((self.output / 'photos').rglob('*.webp')):
             data = path.read_bytes()
             self.assertEqual(data[:4], b'RIFF')

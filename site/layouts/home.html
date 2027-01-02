@@ -19,27 +19,41 @@
   </div>
 </section>
 <section class="wrap sect" id="film">
-  <p class="minor">2026 &nbsp; / &nbsp; Varsity football</p>
+  <p class="minor">2026 &nbsp; / &nbsp; Quarterback</p>
   <div class="row">
-    <h2>Season highlights</h2>
+    <h2>Featured film</h2>
     <p class="hudl-profile">
       <a class="navout" href="{{ $film.hudl_profile }}" aria-describedby="hudl-access">Hudl profile ↗</a>
       <span id="hudl-access">May require sign-in</span>
     </p>
   </div>
-  <div class="film">
-    <a class="still" href="https://youtu.be/{{ $first.id }}">
-      {{ partial "photo.html" (dict "number" $film.photo "alt" $film.photo_alt "sizes" "(max-width: 760px) 90vw, (max-width: 1300px) 50vw, 650px") }}
-      <span class="play"><span class="triangle"></span></span>
-      <span class="stilltext"><strong>{{ $first.label }}</strong><span>YouTube &nbsp; / &nbsp; {{ $first.length }}</span></span>
+  {{ $sizes := "(max-width: 760px) 90vw, (max-width: 1300px) 43vw, 560px" }}
+  <div class="reels">
+    <a class="reel" href="https://youtu.be/{{ $first.id }}">
+      <span class="shot">
+        {{ partial "photo.html" (dict "number" $film.photo "alt" $film.photo_alt "sizes" $sizes) }}
+        <span class="play"><span class="triangle"></span></span>
+      </span>
+      <span class="desc"><b>Varsity highlights</b><span class="time">{{ $first.length }}</span></span>
+      <small>{{ $p.school }} &nbsp;·&nbsp; {{ $first.label }}</small>
     </a>
-    <div class="editions">
-      {{ range after 1 $film.editions }}
-        <a class="edition" href="{{ printf "film/#%s" .anchor | relURL }}"><span><b>{{ .label }}</b><small>2026 varsity highlights</small></span><span class="time">{{ .length }}</span><i>→</i></a>
-      {{ end }}
-      <a class="edition" href="{{ "film/#2026-game-highlights" | relURL }}"><span><b>Game highlights</b><small>Choose from {{ len $film.games }} opponents on Hudl</small></span><i>→</i></a>
-    </div>
+    {{ with $film.camp }}
+      <a class="reel" href="{{ "film/#elite-11" | relURL }}">
+        <span class="shot">
+          {{ partial "photo.html" (dict "source" (resources.Get .poster) "alt" .alt "sizes" $sizes) }}
+          <span class="play"><span class="triangle"></span></span>
+        </span>
+        <span class="desc"><b>{{ .label }}</b><span class="time">{{ .length }}</span></span>
+        <small>{{ .event }}</small>
+      </a>
+    {{ end }}
   </div>
+  <nav class="more-film" aria-label="More game film">
+    {{ range after 1 $film.editions }}
+      <a href="{{ printf "film/#%s" .anchor | relURL }}">{{ .label }} <span>{{ .length }} →</span></a>
+    {{ end }}
+    <a href="{{ "film/#2026-game-highlights" | relURL }}">Highlights by opponent <span>{{ len $film.games }} games →</span></a>
+  </nav>
 </section>
 <section class="bio sect" id="profile">
   <div class="wrap">
@@ -66,4 +80,5 @@
   <div class="row"><h2>2026 in photographs</h2><a class="navout" href="{{ $season.RelPermalink }}">Explore the season →</a></div>
   {{ partial "varsity-gallery.html" $season }}
 </section>
+{{ partial "camp-player.html" (dict "camp" $film.camp "modal" true) }}
 {{ end }}

@@ -2,8 +2,8 @@
   {{ errorf "YouTube embed requires a valid ID and title, got %v" .id }}
 {{ end }}
 <figure>
-  <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/{{ .id }}"
+  <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/{{ .id }}{{ if .chapters }}?playsinline=1&amp;enablejsapi=1&amp;origin={{ strings.TrimSuffix "/" site.BaseURL }}{{ end }}"
           title="{{ .title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-          allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          allow="{{ if .chapters }}autoplay; {{ end }}encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
   <figcaption class="video-caption">{{ .title }} · <a href="https://www.youtube.com/watch?v={{ .id }}" rel="noopener noreferrer" target="_blank">Watch on YouTube (opens a new tab)</a></figcaption>
 </figure>

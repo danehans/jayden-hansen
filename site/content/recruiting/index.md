@@ -6,7 +6,7 @@ layout = 'profile'
 eyebrow = 'Recruiting profile'
 audience = 'public'
 approved = true
-reviewed_by = 'danehans approved the profile and NCSA link on 2026-08-30, confirmed the varsity update, height, weight and coaching contacts on 2026-12-16, and approved direct recruiting email on 2026-12-17. On 2026-12-29, danehans confirmed attendance at the invitation-only Elite 11 QB Camp and the Rail Shot Challenge win and approved the camp photo and Jordan Palmer’s QB Summit link.'
+reviewed_by = 'danehans approved the profile and NCSA link on 2026-08-30, confirmed the varsity update, height, weight and coaching contacts on 2026-12-16, and approved direct recruiting email on 2026-12-17. On 2026-12-29, danehans confirmed attendance at the invitation-only Elite 11 QB Camp and the Rail Shot Challenge win and approved the camp photo and Jordan Palmer’s QB Summit link. On 2027-01-01, danehans approved the Elite 11 camp film and thumbnail.'
 ncsa_url = 'https://recruit-match.ncsasports.org/clientrms/athlete_profiles/16160133'
 graduation_year = 2029
 throwing_hand = 'Right'
@@ -47,6 +47,8 @@ Watch [my condensed highlights](/film/#2026-varsity-highlights) or [choose a gam
 
 {{< training-photo src="2026/training/elite-11-rail-shot.webp" alt="A coach congratulates Jayden Hansen in front of the other quarterbacks at the 2026 Elite 11 QB Camp in Los Angeles." >}}
 I attended the invitation-only [2026 Elite 11 QB Camp](https://www.elite11.com/) in Los Angeles, where I won the **Rail Shot Challenge**.
+
+[Watch my Elite 11 reps →](/film/#elite-11)
 {{< /training-photo >}}
 
 I’ve trained with quarterback coaches Dan Selway and Ryan Porter. I’ve also attended [Jordan Palmer’s QB Summit](https://qbsummit.com/) and worked on speed and agility at The Athlete Performance Factory.

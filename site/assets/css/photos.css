@@ -39,7 +39,16 @@
   line-height: 1.65;
   text-wrap: balance;
 }
+.training-photo figcaption a[href$="#elite-11"] {
+  color: var(--red);
+  font-weight: 700;
+}
 @container (max-width: 28rem) {
+  .training-photo img {
+    aspect-ratio: 1.7;
+    object-fit: cover;
+    object-position: center 46%;
+  }
   .training-photo {
     grid-template-columns: 1fr;
     gap: 14px;

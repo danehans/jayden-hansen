@@ -29,4 +29,5 @@
   </aside>
   <div class="prose" id="in-my-words">{{ .Content }}</div>
 </section>
+{{ partial "camp-player.html" (dict "camp" (site.GetPage "/film").Params.camp "modal" true) }}
 {{ end }}
