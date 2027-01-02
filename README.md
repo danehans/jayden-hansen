@@ -58,7 +58,7 @@ Edit the `editions`, `games` and Hudl fields in `site/content/film/_index.md`.
 The homepage and profile reuse these fields. Videos are curated manually.
 Edit the Instagram, X and YouTube handles in the contact page’s
 `params.social` section in `site/content/contact/index.md`. Omit the leading
-`@`. The film room links directly to the [channel’s videos](https://www.youtube.com/@daneyonhansen/videos).
+`@`. The film room links directly to the [channel’s videos](https://www.youtube.com/@jaydenmateohansen/videos).
 
 The Contact page features selected public posts. Its profile link leads to
 all posts. The former profile timeline could return HTTP 429 even when

@@ -64,7 +64,7 @@ class SeasonPhotos(unittest.TestCase):
         accounts = {
             'Instagram @jayden.hansen.2': 'https://www.instagram.com/jayden.hansen.2',
             'X @JaydenHansen_': 'https://x.com/JaydenHansen_',
-            'YouTube @daneyonhansen': 'https://www.youtube.com/@daneyonhansen/videos',
+            'YouTube @jaydenmateohansen': 'https://www.youtube.com/@jaydenmateohansen/videos',
         }
         for path in self.output.rglob('*.html'):
             footer = path.read_text().partition('<footer')[2]
@@ -77,7 +77,7 @@ class SeasonPhotos(unittest.TestCase):
         for label, url in accounts.items():
             self.assertIn(url, Page(contact).links)
             self.assertIn(label.split(' ')[1], contact)
-        self.assertIn(accounts['YouTube @daneyonhansen'],
+        self.assertIn(accounts['YouTube @jaydenmateohansen'],
                       Page(self.html['film'].partition('</main>')[0]).links)
 
     def test_featured_x_posts_are_optional_and_only_on_contact(self):

@@ -11,7 +11,7 @@ reviewed_by = 'danehans approved the varsity site and coaching contacts on 2026-
 [params.social]
 instagram = 'jayden.hansen.2'
 x = 'JaydenHansen_'
-youtube = 'daneyonhansen'
+youtube = 'jaydenmateohansen'
 
 [[params.x_posts]]
 id = '2137409282945827068'
